@@ -1,6 +1,10 @@
 export default {
   locale: 'en_GB', langName: 'English',
   t: {
+    plan: { title: 'Your route to the blue city', note: 'One-way travel time, boarding not included.', car: 'by car', ferry: 'by ferry', total: 'One way',
+      stops: { tangier: 'Tangier', marbella: 'Marbella', malaga: 'Malaga', tarifa: 'Tarifa', port: 'Tanger Ville (port)', chaouen: 'Chefchaouen' } },
+    galleryTitle: 'Chefchaouen in pictures', galleryLead: 'What you will see once you step through the medina gate. Tap a photo to enlarge it.',
+    credits: 'Photos', close: 'Close', prev: 'Previous', next: 'Next', less: 'Fewer', more: 'More',
     home: 'Home', tours: 'Tours', book: 'Book', whatsapp: 'WhatsApp',
     bookNow: 'Book this tour', askQuote: 'Request a quote', seeTour: 'View the tour',
     included: 'Included', notIncluded: 'Not included', itinerary: 'How the day goes', faq: 'Frequently asked questions',
