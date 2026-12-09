@@ -9,7 +9,7 @@ export default {
 
   // Numéro WhatsApp au format international SANS + ni espaces (ex. '2126XXXXXXXX').
   // Vide = les boutons WhatsApp sont masqués.
-  whatsapp: '',
+  whatsapp: '212700138624',
 
   // Raison sociale affichée en pied de page et dans la page confidentialité.
   // Vide = seul le nom de marque est affiché.
