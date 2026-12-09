@@ -15,8 +15,13 @@ export default {
   // Vide = seul le nom de marque est affiché.
   legalName: '',
 
-  // Prix « à partir de » en euros, par excursion. null = « prix sur demande ».
-  prices: { tangier: null, marbella: null, malaga: null },
+  // Prix « à partir de » en euros. unit : 'vehicle' (par véhicule) ou 'person' (par personne). null = « prix sur demande ».
+  // Tanger : tarif de marruecosenprivado.com. Espagne : forfait Tarifa de tripandtransfer.com (565 €) + 10 %, arrondi à la dizaine supérieure.
+  prices: {
+    tangier: { amount: 160, unit: 'vehicle' },
+    marbella: { amount: 630, unit: 'person' },
+    malaga: { amount: 630, unit: 'person' },
+  },
 
   // Photos réelles de Chefchaouen (licences Unsplash et Pexels : usage commercial libre).
   // Pour utiliser vos propres photos : déposer le fichier dans src/img/ et mettre src: '/img/nom.jpg'.

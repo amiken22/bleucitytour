@@ -27,7 +27,7 @@ const ROUTES = { tangier: [['tangier', 'car', 135]], marbella: [['marbella', 'ca
 
 const price = (l, k) => {
   const t = C[l].t, p = cfg.prices[k];
-  return p ? `<p class="price"><span>${t.priceFrom}</span> <strong>${p} €</strong> <span>${t.perGroup}</span></p>` : `<p class="price ask">${t.priceAsk}</p>`;
+  return p ? `<p class="price"><span>${t.priceFrom}</span> <strong>${p.amount} €</strong> <span>${p.unit === 'person' ? t.perPerson : t.perGroup}</span></p>` : `<p class="price ask">${t.priceAsk}</p>`;
 };
 
 function layout(l, key, { title, desc, body, schema = [], noindex = false, hero = null, bar = '' }) {
@@ -145,7 +145,7 @@ function tour(l, k) {
   const trip = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tr.h1, image: sized(P[k].src, 1200, 800), description: tr.desc, url: abs(href(l, k)), inLanguage: l,
     touristType: 'Private tour', provider: { '@type': 'TravelAgency', name: cfg.brand, url: abs(href(l, 'home')) },
     itinerary: { '@type': 'ItemList', itemListElement: tr.itinerary.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: d })) },
-    ...(p ? { offers: { '@type': 'Offer', price: p, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
+    ...(p ? { offers: { '@type': 'Offer', price: p.amount, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
   const body = `<section class="hero small"><div class="art">${pic(P[k], tr.h1, '100vw', true)}</div><div class="wrap copy"><p class="crumb"><a href="${href(l, 'home')}">${t.home}</a> / ${tr.card}</p><h1>${tr.h1}</h1><p class="lead">${tr.lead}</p></div></section>
 <div class="wrap lift"><dl class="facts">${tr.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
 <section class="wrap split">
