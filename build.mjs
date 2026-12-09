@@ -127,8 +127,13 @@ function form(l, preset) {
 
 function home(l) {
   const c = C[l], h = c.home, t = c.t;
-  const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: cfg.brand, url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
-    areaServed: ['Chefchaouen', 'Tangier', 'Marbella', 'Málaga'], availableLanguage: ['es', 'en', 'fr'], ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp } : {}) };
+  const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
+    logo: abs('/favicon.svg'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
+    areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }],
+    knowsLanguage: ['es', 'en', 'fr'],
+    ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+' + cfg.whatsapp, email: cfg.email, availableLanguage: ['Spanish', 'English', 'French'] } } : {}),
+    makesOffer: TOURS.map((k) => ({ '@type': 'Offer', url: abs(href(l, k)), itemOffered: { '@type': 'TouristTrip', name: c.tours[k].h1 },
+      ...(cfg.prices[k] ? { price: cfg.prices[k].amount, priceCurrency: 'EUR' } : {}) })) };
   const body = `<section class="hero"><div class="art">${pic(P.hero, h.h1, '100vw', true)}</div><div class="wrap copy"><h1>${h.h1}</h1><p class="lead">${h.lead}</p><p class="acts"><a class="btn sun" href="${href(l, 'book')}">${t.askQuote}</a></p></div></section>
 <div class="wrap lift">${planner(l)}</div>
 <section class="wrap sec" id="tours"><h2>${h.toursTitle}</h2>${cards(l, TOURS)}</section>
@@ -143,7 +148,8 @@ ${faqBlock(t, h.faq)}
 function tour(l, k) {
   const c = C[l], t = c.t, tr = c.tours[k], p = cfg.prices[k];
   const trip = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tr.h1, image: sized(P[k].src, 1200, 800), description: tr.desc, url: abs(href(l, k)), inLanguage: l,
-    touristType: 'Private tour', provider: { '@type': 'TravelAgency', name: cfg.brand, url: abs(href(l, 'home')) },
+    provider: { '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')) },
+    touristType: 'Private tour',
     itinerary: { '@type': 'ItemList', itemListElement: tr.itinerary.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: d })) },
     ...(p ? { offers: { '@type': 'Offer', price: p.amount, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
   const body = `<section class="hero small"><div class="art">${pic(P[k], tr.h1, '100vw', true)}</div><div class="wrap copy"><p class="crumb"><a href="${href(l, 'home')}">${t.home}</a> / ${tr.card}</p><h1>${tr.h1}</h1><p class="lead">${tr.lead}</p></div></section>
@@ -188,7 +194,11 @@ write('404.html', layout(d, 'home', { title: C[d].t.notFound + ' | ' + cfg.brand
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${cfg.langs.flatMap((l) => PAGES.map((k) =>
   `<url><loc>${abs(href(l, k))}</loc><lastmod>${today}</lastmod>${cfg.langs.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${abs(href(x, k))}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${abs(href(d, k))}"/></url>`)).join('\n')}\n</urlset>\n`);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'Googlebot'];
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Moteurs de recherche et assistants IA explicitement autorisés\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /api/\n`).join('\n')}\nSitemap: ${abs('/sitemap.xml')}\n`);
+const E = C.en, priceLine = (k) => (cfg.prices[k] ? `from €${cfg.prices[k].amount} ${cfg.prices[k].unit === 'person' ? 'per person' : 'per vehicle'}` : 'price on request');
+write('llms.txt', `# ${cfg.brand}\n\n> ${E.t.tagline} Bookings by form, email (${cfg.email})${cfg.whatsapp ? ` or WhatsApp (+${cfg.whatsapp})` : ''}. Replies in English, Spanish and French.\n\n## Tours\n\n${TOURS.map((k) => `- [${E.tours[k].h1}](${abs(href('en', k))}): ${E.tours[k].desc} Price: ${priceLine(k)}.`).join('\n')}\n\n## Key facts\n\n${[...E.home.faq, ...TOURS.flatMap((k) => E.tours[k].faq.slice(0, 2))].map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n## Other languages\n\n${cfg.langs.filter((x) => x !== 'en').map((x) => `- [${C[x].langName}](${abs(href(x, 'home'))})`).join('\n')}\n\n## Booking\n\n- [${E.book.h1}](${abs(href('en', 'book'))}): ${E.book.desc}\n`);
+if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
 write('_redirects', `/ /${d}/ 302\n`);
 write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/styles.css\n  Cache-Control: public, max-age=86400\n/app.js\n  Cache-Control: public, max-age=86400\n/img/*\n  Cache-Control: public, max-age=2592000\n`);
 write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1d4fb8"/><path d="M10 26V15a6 6 0 0 1 12 0v11Z" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#c8623a"/></svg>`);
