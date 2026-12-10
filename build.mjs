@@ -16,7 +16,7 @@ const href = (l, k) => `/${l}/${slugOf(l, k) ? slugOf(l, k) + '/' : ''}`;
 const abs = (p) => cfg.domain + p;
 const wa = (text) => (cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}${text ? '?text=' + encodeURIComponent(text) : ''}` : '');
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
-const legal = cfg.legalName || cfg.brand;
+const legal = (l) => (cfg.legalName ? `${cfg.brand}, ${C[l].t.tradeName} ${cfg.legalName}` : cfg.brand);
 
 // Photos : Unsplash / Pexels redimensionnées à la volée, ou fichier local (/img/…).
 const sized = (src, w, h) => src.includes('unsplash.com') ? `${src}?auto=format&fit=crop&q=70&w=${w}${h ? '&h=' + h : ''}`
@@ -88,7 +88,7 @@ ${body}
     <div><h2>${t.tours}</h2>${TOURS.map((k) => `<a href="${href(l, k)}">${c.tours[k].card}</a>`).join('')}</div>
     <div><h2>${t.book}</h2><a href="${href(l, 'book')}">${c.book.h1}</a><a href="mailto:${cfg.email}">${cfg.email}</a>${cfg.whatsapp ? `<a href="${wa()}" rel="noopener">${t.whatsapp}</a>` : ''}<a href="${href(l, 'privacy')}">${t.privacy}</a></div>
   </div>
-  <p class="wrap legal">© ${new Date().getFullYear()} ${esc(legal)}. ${t.rights} ${t.credits} : ${[...new Set([...Object.values(P), ...cfg.gallery].map((x) => x.by))].join(', ')}.</p>
+  <p class="wrap legal">© ${new Date().getFullYear()} ${esc(legal(l))}. ${t.rights} ${t.credits} : ${[...new Set([...Object.values(P), ...cfg.gallery].map((x) => x.by))].join(', ')}.</p>
 </footer>
 ${cfg.whatsapp ? `<a class="wa" href="${wa()}" rel="noopener" aria-label="${t.whatsapp}">${t.whatsapp}</a>` : ''}
 ${bar}
@@ -129,7 +129,7 @@ function form(l, preset) {
 
 function home(l) {
   const c = C[l], h = c.home, t = c.t;
-  const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
+  const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, ...(cfg.legalName ? { legalName: cfg.legalName } : {}), url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
     logo: abs('/favicon.svg'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
     priceRange: '€€', address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' },
     areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }],
@@ -180,7 +180,7 @@ function book(l) {
 }
 
 function privacy(l) {
-  const p = C[l].privacy, fill = (s) => esc(s).replaceAll('{legal}', esc(legal)).replaceAll('{email}', `<a href="mailto:${cfg.email}">${cfg.email}</a>`);
+  const p = C[l].privacy, fill = (s) => esc(s).replaceAll('{legal}', esc(legal(l))).replaceAll('{email}', `<a href="mailto:${cfg.email}">${cfg.email}</a>`);
   const body = `<section class="wrap narrow page prose"><h1>${p.h1}</h1>${p.body.map(([a, b]) => `<h2>${a}</h2><p>${fill(b)}</p>`).join('')}</section>`;
   return layout(l, 'privacy', { title: p.title, desc: p.h1 + ' — ' + cfg.brand, body });
 }

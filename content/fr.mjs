@@ -4,6 +4,7 @@ export default {
     plan: { title: "Votre trajet jusqu'à la ville bleue", note: 'Temps de trajet aller, hors embarquement.', car: 'en voiture', ferry: 'en ferry', total: 'Trajet aller',
       stops: { tangier: 'Tanger', marbella: 'Marbella', malaga: 'Malaga', tarifa: 'Tarifa', port: 'Tanger Ville (port)', chaouen: 'Chefchaouen' } },
     galleryTitle: 'Chefchaouen en images', galleryLead: 'Ce qui vous attend une fois la porte de la médina franchie. Touchez une photo pour l\'agrandir.',
+    tradeName: 'nom commercial de',
     credits: 'Photos', close: 'Fermer', prev: 'Précédente', next: 'Suivante', less: 'Moins', more: 'Plus',
     home: 'Accueil', tours: 'Excursions', book: 'Réserver', whatsapp: 'WhatsApp',
     bookNow: 'Réserver cette excursion', askQuote: 'Demander un devis', seeTour: "Voir l'excursion",

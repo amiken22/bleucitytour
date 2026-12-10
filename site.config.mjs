@@ -11,9 +11,8 @@ export default {
   // Vide = les boutons WhatsApp sont masqués.
   whatsapp: '212700138624',
 
-  // Raison sociale affichée en pied de page et dans la page confidentialité.
-  // Vide = seul le nom de marque est affiché.
-  legalName: '',
+  // Société exploitante : affichée comme « Bleu City Tour, nom commercial de <société> ». Vide = seul le nom de marque.
+  legalName: 'Marruecos en Privado LLC',
 
   // Prix « à partir de » en euros. unit : 'vehicle' (par véhicule) ou 'person' (par personne). null = « prix sur demande ».
   // Tanger : tarif de marruecosenprivado.com. Espagne : forfait Tarifa de tripandtransfer.com (565 €) + 10 %, arrondi à la dizaine supérieure.

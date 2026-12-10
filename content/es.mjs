@@ -4,6 +4,7 @@ export default {
     plan: { title: 'Tu ruta hasta la ciudad azul', note: 'Tiempo de ida, sin contar el embarque.', car: 'en coche', ferry: 'en ferry', total: 'Trayecto de ida',
       stops: { tangier: 'Tánger', marbella: 'Marbella', malaga: 'Málaga', tarifa: 'Tarifa', port: 'Tánger Ville (puerto)', chaouen: 'Chefchaouen' } },
     galleryTitle: 'Chefchaouen en imágenes', galleryLead: 'Lo que vas a ver al cruzar la puerta de la medina. Pulsa una foto para ampliarla.',
+    tradeName: 'nombre comercial de',
     credits: 'Fotos', close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', less: 'Menos', more: 'Más',
     home: 'Inicio', tours: 'Excursiones', book: 'Reservar', whatsapp: 'WhatsApp',
     bookNow: 'Reservar esta excursión', askQuote: 'Pedir presupuesto', seeTour: 'Ver la excursión',
