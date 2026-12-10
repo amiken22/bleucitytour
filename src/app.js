@@ -72,10 +72,11 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     var ext = form.dataset.endpoint;
     if (ext && data.website) { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); btn.disabled = false; btn.textContent = label; return; }
     var payload = ext ? {
-      _subject: '[Demande] ' + data.tour + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
-      _replyto: data.email, _template: 'table', _captcha: 'false',
-      Excursion: data.tour + ' → Chefchaouen', Date: data.date, Personnes: data.people, Nom: data.name, email: data.email,
-      Telephone: data.phone || '-', 'Prise en charge': data.pickup || '-', Message: data.message || '-', Langue: data.lang, Page: data.page
+      access_key: form.dataset.key,
+      subject: '[Demande] ' + data.tour + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
+      from_name: 'Site bleucitytour.com', replyto: data.email, botcheck: '',
+      Excursion: data.tour + ' → Chefchaouen', Date: data.date, Personnes: data.people, name: data.name, email: data.email,
+      Telephone: data.phone || '-', 'Prise en charge': data.pickup || '-', message: data.message || '-', Langue: data.lang, Page: data.page
     } : data;
     // Délai maximum : si le service ne répond pas, on bascule sur WhatsApp / email plutôt que de laisser le client attendre
     var ctl = window.AbortController ? new AbortController() : null;

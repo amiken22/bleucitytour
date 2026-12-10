@@ -113,7 +113,7 @@ const gallery = (l) => `<section class="wrap sec"><h2>${C[l].t.galleryTitle}</h2
 
 function form(l, preset) {
   const c = C[l], f = c.t.form;
-  return `<form class="form" data-booking data-endpoint="${cfg.formEndpoint || ''}" data-email="${cfg.email}" data-wa="${cfg.whatsapp}" data-lang="${l}" data-ok="${esc(f.ok)}" data-fail="${esc(f.fail)}" data-sending="${esc(f.sending)}" novalidate>
+  return `<form class="form" data-booking data-endpoint="${cfg.formEndpoint || ''}" data-key="${cfg.formKey || ''}" data-email="${cfg.email}" data-wa="${cfg.whatsapp}" data-lang="${l}" data-ok="${esc(f.ok)}" data-fail="${esc(f.fail)}" data-sending="${esc(f.sending)}" novalidate>
 <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <label>${f.tour}<select name="tour" required>${TOURS.map((k) => `<option value="${esc(c.tours[k].card)}"${k === preset ? ' selected' : ''}>${c.tours[k].card} → Chefchaouen</option>`).join('')}</select></label>
 <div class="two"><label>${f.date}<input type="date" name="date" required></label><label>${f.people}<span class="step"><button type="button" data-step="-1" aria-label="${c.t.less}">−</button><input type="number" name="people" min="1" max="50" value="2" required><button type="button" data-step="1" aria-label="${c.t.more}">+</button></span></label></div>

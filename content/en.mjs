@@ -134,7 +134,7 @@ export default {
     slug: 'privacy', title: 'Privacy Policy | Bleu City Tour', h1: 'Privacy policy',
     body: [
       ['Who we are', '{legal} operates this website. Contact: {email}.'],
-      ['What we collect', 'What you send us through the booking form, by email or by WhatsApp: name, contact details, date, group size and trip details. The form is delivered to our mailbox through the FormSubmit service.'],
+      ['What we collect', 'What you send us through the booking form, by email or by WhatsApp: name, contact details, date, group size and trip details. The form is delivered to our mailbox through the Web3Forms service.'],
       ['How we use it', 'Only to answer your request and organise the tour. We do not sell it or use it for third-party advertising.'],
       ['Retention', 'We keep the data for as long as needed to provide the service and meet our legal obligations.'],
       ['Your rights', 'You can ask to access, correct or delete your data by writing to {email}.'],
