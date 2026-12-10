@@ -1,6 +1,8 @@
 // Générateur statique sans dépendance : `node build.mjs` → dist/
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
+const ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join('src', f))).digest('hex').slice(0, 8);
 import cfg from './site.config.mjs';
 
 const C = {};
@@ -62,7 +64,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="preconnect" href="https://images.pexels.com">
 ${hero ? `<link rel="preload" as="image" href="${sized(hero.src, 1400)}" imagesrcset="${[480, 900, 1400, 2000].map((w) => `${sized(hero.src, w)} ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
 <script>document.documentElement.className='js'</script>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=${ver('styles.css')}">
 ${[...schema.map(ld), ...crumbs].join('\n')}
 </head>
 <body class="${hero ? 'has-hero' : ''}${bar ? ' has-bar' : ''}">
@@ -91,7 +93,7 @@ ${body}
 ${cfg.whatsapp ? `<a class="wa" href="${wa()}" rel="noopener" aria-label="${t.whatsapp}">${t.whatsapp}</a>` : ''}
 ${bar}
 <dialog class="lb" aria-label="${t.galleryTitle}"><button class="x" data-close aria-label="${t.close}">×</button><button class="nav p" data-prev aria-label="${t.prev}">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="nav n" data-next aria-label="${t.next}">›</button></dialog>
-<script src="/app.js" defer></script>
+<script src="/app.js?v=${ver('app.js')}" defer></script>
 </body>
 </html>`;
 }
