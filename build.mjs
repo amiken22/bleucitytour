@@ -129,6 +129,7 @@ function home(l) {
   const c = C[l], h = c.home, t = c.t;
   const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
     logo: abs('/favicon.svg'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
+    priceRange: '€€', address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' },
     areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }],
     knowsLanguage: ['es', 'en', 'fr'],
     ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+' + cfg.whatsapp, email: cfg.email, availableLanguage: ['Spanish', 'English', 'French'] } } : {}),
@@ -148,7 +149,8 @@ ${faqBlock(t, h.faq)}
 function tour(l, k) {
   const c = C[l], t = c.t, tr = c.tours[k], p = cfg.prices[k];
   const trip = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tr.h1, image: sized(P[k].src, 1200, 800), description: tr.desc, url: abs(href(l, k)), inLanguage: l,
-    provider: { '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')) },
+    provider: { '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), image: sized(P.hero.src, 1200, 630), email: cfg.email, priceRange: '€€',
+      address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' }, ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp } : {}) },
     touristType: 'Private tour',
     itinerary: { '@type': 'ItemList', itemListElement: tr.itinerary.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: d })) },
     ...(p ? { offers: { '@type': 'Offer', price: p.amount, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
