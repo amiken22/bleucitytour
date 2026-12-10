@@ -69,8 +69,17 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     btn.disabled = true; btn.textContent = form.dataset.sending;
     status.className = 'status'; status.textContent = '';
 
-    fetch('/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    var ext = form.dataset.endpoint;
+    if (ext && data.website) { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); btn.disabled = false; btn.textContent = label; return; }
+    var payload = ext ? {
+      _subject: '[Demande] ' + data.tour + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
+      _replyto: data.email, _template: 'table', _captcha: 'false',
+      Excursion: data.tour + ' → Chefchaouen', Date: data.date, Personnes: data.people, Nom: data.name, email: data.email,
+      Telephone: data.phone || '-', 'Prise en charge': data.pickup || '-', Message: data.message || '-', Langue: data.lang, Page: data.page
+    } : data;
+    fetch(ext || '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (ext && String(j.success) !== 'true') throw new Error('not accepted'); })
       .then(function () { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); })
       .catch(function () {
         var lines = [data.tour + ' → Chefchaouen', data.date + ', ' + data.people + ' pax', data.name + ', ' + data.email + (data.phone ? ', ' + data.phone : ''), data.pickup, data.message].filter(Boolean).join('\n');

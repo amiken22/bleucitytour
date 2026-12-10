@@ -51,6 +51,9 @@ export default {
       alt: { es: 'Callejón azul con escaleras en la medina', en: 'Blue stepped lane in the medina', fr: 'Ruelle bleue en escalier dans la médina' } },
   ],
 
+  // Réception du formulaire : service FormSubmit (gratuit, sans clé). Vide = fonction /api/booking (Resend).
+  formEndpoint: 'https://formsubmit.co/ajax/info@bleucitytour.com',
+
   // Clé IndexNow (Bing, et donc les moteurs IA qui s'appuient sur Bing). Le fichier <clé>.txt est généré à la racine.
   indexNowKey: 'daa1c77798b4fa9617de3116b1c4eb9a',
 

@@ -134,7 +134,7 @@ export default {
     slug: 'confidentialite', title: 'Politique de confidentialité | Bleu City Tour', h1: 'Politique de confidentialité',
     body: [
       ['Responsable', '{legal} exploite ce site. Contact : {email}.'],
-      ['Données collectées', 'Celles que vous nous envoyez par le formulaire de réservation, par email ou par WhatsApp : nom, coordonnées, date, nombre de personnes et détails du voyage.'],
+      ['Données collectées', 'Celles que vous nous envoyez par le formulaire de réservation, par email ou par WhatsApp : nom, coordonnées, date, nombre de personnes et détails du voyage. Le formulaire est acheminé vers notre boîte par le service FormSubmit.'],
       ['Utilisation', "Uniquement pour répondre à votre demande et organiser l'excursion. Nous ne les vendons pas et ne les utilisons pas pour la publicité de tiers."],
       ['Conservation', 'Nous conservons les données le temps nécessaire pour assurer le service et respecter nos obligations légales.'],
       ['Vos droits', "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à {email}."],
