@@ -77,7 +77,10 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       Excursion: data.tour + ' → Chefchaouen', Date: data.date, Personnes: data.people, Nom: data.name, email: data.email,
       Telephone: data.phone || '-', 'Prise en charge': data.pickup || '-', Message: data.message || '-', Langue: data.lang, Page: data.page
     } : data;
-    fetch(ext || '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+    // Délai maximum : si le service ne répond pas, on bascule sur WhatsApp / email plutôt que de laisser le client attendre
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(ext || '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { if (ext && String(j.success) !== 'true') throw new Error('not accepted'); })
       .then(function () { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); })
@@ -88,6 +91,6 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
         if (form.dataset.wa) add('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines), 'WhatsApp');
         add('mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(data.tour + ' → Chefchaouen, ' + data.date) + '&body=' + encodeURIComponent(lines), form.dataset.email);
       })
-      .finally(function () { btn.disabled = false; btn.textContent = label; });
+      .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
   });
 });
