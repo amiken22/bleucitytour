@@ -52,7 +52,7 @@ export default {
   ],
 
   // Réception du formulaire : service FormSubmit (gratuit, sans clé). Vide = fonction /api/booking (Resend).
-  formEndpoint: 'https://formsubmit.co/ajax/info@bleucitytour.com',
+  formEndpoint: 'https://formsubmit.co/ajax/5b8a597be2c091eb8dff49c0a108f8c1',
 
   // Clé IndexNow (Bing, et donc les moteurs IA qui s'appuient sur Bing). Le fichier <clé>.txt est généré à la racine.
   indexNowKey: 'daa1c77798b4fa9617de3116b1c4eb9a',
