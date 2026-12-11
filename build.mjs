@@ -56,7 +56,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:image" content="${sized(P.hero.src, 1200, 630)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d4fb8">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -130,7 +133,7 @@ function form(l, preset) {
 function home(l) {
   const c = C[l], h = c.home, t = c.t;
   const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, ...(cfg.legalName ? { legalName: cfg.legalName } : {}), url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
-    logo: abs('/favicon.svg'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
+    logo: abs('/icon-192.png'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
     priceRange: '€€', address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' },
     areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }],
     knowsLanguage: ['es', 'en', 'fr'],
@@ -205,7 +208,8 @@ write('llms.txt', `# ${cfg.brand}\n\n> ${E.t.tagline} Bookings by form, email ($
 if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
 write('_redirects', `/ /${d}/ 302\n`);
 write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/styles.css\n  Cache-Control: public, max-age=86400\n/app.js\n  Cache-Control: public, max-age=86400\n/img/*\n  Cache-Control: public, max-age=2592000\n`);
-write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1d4fb8"/><path d="M10 26V15a6 6 0 0 1 12 0v11Z" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#c8623a"/></svg>`);
+// Icônes du site (même motif que le logo de l'en-tête) : fichiers de src/root copiés à la racine.
+if (fs.existsSync('src/root')) fs.cpSync('src/root', OUT, { recursive: true });
 for (const f of ['styles.css', 'app.js']) fs.copyFileSync(path.join('src', f), path.join(OUT, f));
 if (fs.existsSync('src/img')) fs.cpSync('src/img', path.join(OUT, 'img'), { recursive: true });
 console.log(`OK — ${cfg.langs.length * PAGES.length} pages → ${OUT}/`);
