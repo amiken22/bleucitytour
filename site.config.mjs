@@ -15,9 +15,10 @@ export default {
   legalName: 'Marruecos en Privado LLC',
 
   // Prix « à partir de » en euros. unit : 'vehicle' (par véhicule) ou 'person' (par personne). null = « prix sur demande ».
-  // Prix tout compris par personne, base 2 personnes, issus du tableur « Coûts et prix des excursions » (coût + 30 % de commission).
+  // Tanger : tarif de marruecosenprivado.com (160 € par véhicule, 1 à 4 personnes) ; formule tout compris à 37 € par personne dans les textes.
+  // Espagne : prix tout compris par personne, base 2 personnes, issu du tableur « Coûts et prix des excursions » (coût + 30 % de commission).
   prices: {
-    tangier: { amount: 120, unit: 'person' },
+    tangier: { amount: 160, unit: 'vehicle' },
     marbella: { amount: 870, unit: 'person' },
     malaga: { amount: 870, unit: 'person' },
   },
