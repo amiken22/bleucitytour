@@ -15,11 +15,11 @@ export default {
   legalName: 'Marruecos en Privado LLC',
 
   // Prix « à partir de » en euros. unit : 'vehicle' (par véhicule) ou 'person' (par personne). null = « prix sur demande ».
-  // Tanger : tarif de marruecosenprivado.com. Espagne : forfait Tarifa de tripandtransfer.com (565 €) + 10 %, arrondi à la dizaine supérieure.
+  // Prix tout compris par personne, base 2 personnes, issus du tableur « Coûts et prix des excursions » (coût + 30 % de commission).
   prices: {
-    tangier: { amount: 160, unit: 'vehicle' },
-    marbella: { amount: 630, unit: 'person' },
-    malaga: { amount: 630, unit: 'person' },
+    tangier: { amount: 120, unit: 'person' },
+    marbella: { amount: 870, unit: 'person' },
+    malaga: { amount: 870, unit: 'person' },
   },
 
   // Photos réelles de Chefchaouen (licences Unsplash et Pexels : usage commercial libre).

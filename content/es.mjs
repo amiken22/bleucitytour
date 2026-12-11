@@ -71,6 +71,7 @@ export default {
       notIncluded: ["Guía local en Chefchaouen (opcional, bajo petición)", "Cabo Espartel y las Grutas de Hércules en Tánger (opcional, bajo petición)", "Gastos personales", "Propinas"],
       faq: [
         ["¿Qué incluye el precio?", "El vehículo privado con conductor, la recogida y el regreso en Tánger, el almuerzo en Chefchaouen, las entradas a monumentos, el combustible y los peajes."],
+        ["¿Cambia el precio según el tamaño del grupo?", "El precio indicado es por persona para 2 viajeros. Baja a partir de 3 personas: dinos cuántos sois y te enviamos el precio exacto."],
         ['¿A qué hora salimos?', 'A la hora que te convenga. Para aprovechar el día recomendamos salir entre las 8:00 y las 9:00.'],
         ['¿Me recogéis si llego en crucero o en ferry?', 'Sí, en el puerto de Tánger Ville. Ajustamos el horario para que vuelvas con margen antes del embarque.'],
         ['¿Puedo añadir un guía local?', 'Sí, se puede contratar un guía local en Chefchaouen como extra. Indícalo en la solicitud.'],
@@ -98,6 +99,7 @@ export default {
       notIncluded: ["Entradas a monumentos", "Gastos personales", "Propinas"],
       faq: [
         ["¿Qué incluye el precio?", "Todo el viaje: traslado privado de ida y vuelta entre tu hotel de Marbella y Tarifa, ferry de ida y vuelta, transporte privado en Marruecos, visita guiada de medio día en Chefchaouen, una noche en riad de lujo con desayuno, los almuerzos, la cena en el riad y visita privada de Tánger. El precio es por persona."],
+        ["¿Cambia el precio según el tamaño del grupo?", "El precio indicado es por persona para 2 viajeros. Baja a partir de 3 personas: dinos cuántos sois y te enviamos el precio exacto."],
         ['¿Qué documentación necesito?', 'Pasaporte en vigor. Comprueba los requisitos de entrada en Marruecos según tu nacionalidad y que puedas volver a entrar en España.'],
         ['¿Y si se cancela el ferry por viento?', 'Ocurre algunos días al año en el Estrecho. Avísanos en cuanto lo sepas y buscamos otra fecha contigo.'],
         ['¿Se puede hacer en un solo día?', 'El paquete es de 2 días y 1 noche, que es como mejor se disfruta. Si solo tienes un día, escríbenos y te preparamos un presupuesto.'],
@@ -123,6 +125,7 @@ export default {
       notIncluded: ["Entradas a monumentos", "Gastos personales", "Propinas"],
       faq: [
         ["¿Qué incluye el precio?", "Todo el viaje: traslado privado de ida y vuelta entre tu hotel de Málaga y Tarifa, ferry de ida y vuelta, transporte privado en Marruecos, visita guiada de medio día en Chefchaouen, una noche en riad de lujo con desayuno, los almuerzos, la cena en el riad y visita privada de Tánger. El precio es por persona."],
+        ["¿Cambia el precio según el tamaño del grupo?", "El precio indicado es por persona para 2 viajeros. Baja a partir de 3 personas: dinos cuántos sois y te enviamos el precio exacto."],
         ['¿Qué documentación necesito?', 'Pasaporte en vigor. Comprueba los requisitos de entrada en Marruecos según tu nacionalidad y que puedas volver a entrar en España.'],
         ['¿Y si se cancela el ferry por viento?', 'Ocurre algunos días al año en el Estrecho. Avísanos en cuanto lo sepas y buscamos otra fecha contigo.'],
         ['¿Puedo añadir Tetuán?', 'Sí, se puede parar en Tetuán de camino. Dínoslo en la solicitud y ajustamos el presupuesto.'],

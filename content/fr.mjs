@@ -71,6 +71,7 @@ export default {
       notIncluded: ["Guide local à Chefchaouen (en option, sur demande)", "Cap Spartel et grotte d'Hercule à Tanger (en option, sur demande)", "Dépenses personnelles", "Pourboires"],
       faq: [
         ["Que comprend le prix ?", "Le véhicule privé avec chauffeur, la prise en charge et le retour à Tanger, le déjeuner à Chefchaouen, les entrées des monuments, le carburant et les péages."],
+        ["Le prix change-t-il selon la taille du groupe ?", "Le prix affiché est par personne pour 2 voyageurs. Il baisse à partir de 3 personnes : indiquez la taille de votre groupe et nous vous envoyons le prix exact."],
         ['À quelle heure part-on ?', "À l'heure qui vous convient. Pour profiter de la journée, nous conseillons un départ entre 8 h et 9 h."],
         ['Venez-vous me chercher à la descente du ferry ou du bateau de croisière ?', "Oui, au port de Tanger Ville. Nous organisons la journée pour un retour bien avant l'embarquement."],
         ['Peut-on ajouter un guide local ?', 'Oui, un guide local à Chefchaouen peut être réservé en supplément. Précisez-le dans votre demande.'],
@@ -98,6 +99,7 @@ export default {
       notIncluded: ["Entrées des monuments", "Dépenses personnelles", "Pourboires"],
       faq: [
         ["Que comprend le prix ?", "Tout le voyage : le transfert privé aller-retour entre votre hôtel à Marbella et Tarifa, le ferry aller-retour, le transport privé au Maroc, une visite guidée d'une demi-journée à Chefchaouen, une nuit en riad de luxe avec petit-déjeuner, les déjeuners, le dîner au riad et une visite privée de Tanger. Le prix s'entend par personne."],
+        ["Le prix change-t-il selon la taille du groupe ?", "Le prix affiché est par personne pour 2 voyageurs. Il baisse à partir de 3 personnes : indiquez la taille de votre groupe et nous vous envoyons le prix exact."],
         ['Quels documents faut-il ?', 'Un passeport en cours de validité. Vérifiez les conditions d\'entrée au Maroc selon votre nationalité, ainsi que votre droit de retour en Espagne.'],
         ['Et si le ferry est annulé à cause du vent ?', 'Cela arrive quelques jours par an dans le détroit. Prévenez-nous dès que vous le savez et nous cherchons une autre date avec vous.'],
         ['Est-ce faisable en une seule journée ?', 'Le forfait dure 2 jours et 1 nuit, la meilleure façon d\'en profiter. Si vous n\'avez qu\'une journée, écrivez-nous et nous préparons un devis.'],
@@ -123,6 +125,7 @@ export default {
       notIncluded: ["Entrées des monuments", "Dépenses personnelles", "Pourboires"],
       faq: [
         ["Que comprend le prix ?", "Tout le voyage : le transfert privé aller-retour entre votre hôtel à Malaga et Tarifa, le ferry aller-retour, le transport privé au Maroc, une visite guidée d'une demi-journée à Chefchaouen, une nuit en riad de luxe avec petit-déjeuner, les déjeuners, le dîner au riad et une visite privée de Tanger. Le prix s'entend par personne."],
+        ["Le prix change-t-il selon la taille du groupe ?", "Le prix affiché est par personne pour 2 voyageurs. Il baisse à partir de 3 personnes : indiquez la taille de votre groupe et nous vous envoyons le prix exact."],
         ['Quels documents faut-il ?', 'Un passeport en cours de validité. Vérifiez les conditions d\'entrée au Maroc selon votre nationalité, ainsi que votre droit de retour en Espagne.'],
         ['Et si le ferry est annulé à cause du vent ?', 'Cela arrive quelques jours par an dans le détroit. Prévenez-nous dès que vous le savez et nous cherchons une autre date avec vous.'],
         ['Peut-on ajouter Tétouan ?', 'Oui, un arrêt à Tétouan en chemin est possible. Dites-le dans votre demande et nous ajustons le devis.'],

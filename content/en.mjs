@@ -71,6 +71,7 @@ export default {
       notIncluded: ["Local guide in Chefchaouen (optional, on request)", "Cap Spartel and the Caves of Hercules in Tangier (optional, on request)", "Personal expenses", "Tips"],
       faq: [
         ["What does the price include?", "The private vehicle with driver, pick-up and drop-off in Tangier, lunch in Chefchaouen, monument entrance fees, fuel and tolls."],
+        ["Does the price change with group size?", "The price shown is per person for 2 travellers. It goes down from 3 people: tell us your group size and we will send the exact price."],
         ['What time do we leave?', 'Whenever suits you. To make the most of the day we suggest leaving between 8:00 and 9:00.'],
         ['Can you pick me up from a cruise ship or ferry?', 'Yes, at Tanger Ville port. We plan the day so you are back well before boarding.'],
         ['Can I add a local guide?', 'Yes, a local guide in Chefchaouen can be arranged as an extra. Mention it in your request.'],
@@ -98,6 +99,7 @@ export default {
       notIncluded: ["Monument entrance fees", "Personal expenses", "Tips"],
       faq: [
         ["What does the price include?", "The whole trip: private return transfer between your hotel in Marbella and Tarifa, the return ferry, private transport in Morocco, a half-day guided tour in Chefchaouen, one night in a luxury riad with breakfast, lunches, dinner at the riad and a private tour of Tangier. The price is per person."],
+        ["Does the price change with group size?", "The price shown is per person for 2 travellers. It goes down from 3 people: tell us your group size and we will send the exact price."],
         ['What documents do I need?', 'A valid passport. Check Morocco\'s entry requirements for your nationality, and that you can re-enter Spain.'],
         ['What if the ferry is cancelled because of wind?', 'It happens a few days a year in the Strait. Tell us as soon as you know and we will find another date with you.'],
         ['Can it be done in a single day?', 'The package is 2 days and 1 night, which is the way to enjoy it. If you only have one day, write to us and we will prepare a quote.'],
@@ -123,6 +125,7 @@ export default {
       notIncluded: ["Monument entrance fees", "Personal expenses", "Tips"],
       faq: [
         ["What does the price include?", "The whole trip: private return transfer between your hotel in Malaga and Tarifa, the return ferry, private transport in Morocco, a half-day guided tour in Chefchaouen, one night in a luxury riad with breakfast, lunches, dinner at the riad and a private tour of Tangier. The price is per person."],
+        ["Does the price change with group size?", "The price shown is per person for 2 travellers. It goes down from 3 people: tell us your group size and we will send the exact price."],
         ['What documents do I need?', 'A valid passport. Check Morocco\'s entry requirements for your nationality, and that you can re-enter Spain.'],
         ['What if the ferry is cancelled because of wind?', 'It happens a few days a year in the Strait. Tell us as soon as you know and we will find another date with you.'],
         ['Can I add Tetouan?', 'Yes, a stop in Tetouan on the way is possible. Tell us in your request and we adjust the quote.'],
