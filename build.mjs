@@ -24,9 +24,10 @@ const legal = (l) => (cfg.legalName ? `${cfg.brand}, ${C[l].t.tradeName} ${cfg.l
 
 // Photos : Unsplash / Pexels redimensionnées à la volée, ou fichier local (/img/…).
 const sized = (src, w, h) => src.includes('unsplash.com') ? `${src}?auto=format&fit=crop&q=60&w=${w}${h ? '&h=' + h : ''}`
-  : src.includes('pexels.com') ? `${src}?auto=compress&cs=tinysrgb&fm=webp&q=60&fit=crop&w=${w}${h ? '&h=' + h : ''}` : src;
-// Images de partage (Open Graph, Schema.org) : JPEG, mieux accepté que WebP par les réseaux sociaux.
-const social = (src, w, h) => sized(src, w, h).replace('&fm=webp&q=60', '');
+  : src.includes('pexels.com') ? `${src}?auto=compress&cs=tinysrgb&fit=crop&w=${w}${h ? '&h=' + h : ''}` : src;
+// Images de partage (Open Graph, Schema.org).
+const social = (src, w, h) => sized(src, w, h);
+const HERO_SIZES = '(max-width:700px) 85vw, 100vw';
 const WIDTHS = [320, 480, 640, 900, 1400, 2000];
 const srcset = (src) => (src.startsWith('/') ? '' : ` srcset="${WIDTHS.map((w) => `${sized(src, w)} ${w}w`).join(', ')}"`);
 const pic = (p, alt, sizes, eager) => `<img src="${sized(p.src, 1400)}"${srcset(p.src)} sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -71,7 +72,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${hero && !hero.src.startsWith('/') ? `<link rel="preconnect" href="${new URL(hero.src).origin}">` : ''}
-${hero ? `<link rel="preload" as="image" fetchpriority="high" href="${sized(hero.src, 1400)}" imagesrcset="${WIDTHS.map((w) => `${sized(hero.src, w)} ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
+${hero ? `<link rel="preload" as="image" fetchpriority="high" href="${sized(hero.src, 1400)}" imagesrcset="${WIDTHS.map((w) => `${sized(hero.src, w)} ${w}w`).join(', ')}" imagesizes="${HERO_SIZES}">` : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="${FONTS}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="${FONTS}"></noscript>
@@ -153,7 +154,7 @@ function home(l) {
     ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+' + cfg.whatsapp, email: cfg.email, availableLanguage: ['Spanish', 'English', 'French'] } } : {}),
     makesOffer: TOURS.map((k) => ({ '@type': 'Offer', url: abs(href(l, k)), itemOffered: { '@type': 'TouristTrip', name: c.tours[k].h1 },
       ...(cfg.prices[k] ? { price: cfg.prices[k].amount, priceCurrency: 'EUR' } : {}) })) };
-  const body = `<section class="hero"><div class="art">${pic(P.hero, h.h1, '100vw', true)}</div><div class="wrap copy"><h1>${h.h1}</h1><p class="lead">${h.lead}</p><p class="acts"><a class="btn sun" href="${href(l, 'book')}">${t.askQuote}</a></p></div></section>
+  const body = `<section class="hero"><div class="art">${pic(P.hero, h.h1, HERO_SIZES, true)}</div><div class="wrap copy"><h1>${h.h1}</h1><p class="lead">${h.lead}</p><p class="acts"><a class="btn sun" href="${href(l, 'book')}">${t.askQuote}</a></p></div></section>
 <div class="wrap lift">${planner(l)}</div>
 <section class="wrap sec" id="tours"><h2>${h.toursTitle}</h2>${cards(l, TOURS)}</section>
 ${gallery(l)}
@@ -172,7 +173,7 @@ function tour(l, k) {
     touristType: 'Private tour',
     itinerary: { '@type': 'ItemList', itemListElement: tr.itinerary.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: d })) },
     ...(p ? { offers: { '@type': 'Offer', price: p.amount, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
-  const body = `<section class="hero small"><div class="art">${pic(P[k], tr.h1, '100vw', true)}</div><div class="wrap copy"><p class="crumb"><a href="${href(l, 'home')}">${t.home}</a> / ${tr.card}</p><h1>${tr.h1}</h1><p class="lead">${tr.lead}</p></div></section>
+  const body = `<section class="hero small"><div class="art">${pic(P[k], tr.h1, HERO_SIZES, true)}</div><div class="wrap copy"><p class="crumb"><a href="${href(l, 'home')}">${t.home}</a> / ${tr.card}</p><h1>${tr.h1}</h1><p class="lead">${tr.lead}</p></div></section>
 <div class="wrap lift"><dl class="facts">${tr.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
 <section class="wrap split">
 <div>
