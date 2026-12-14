@@ -24,6 +24,19 @@ document.querySelectorAll('[data-plan]').forEach(function (plan) {
     });
   });
   show(tabs[0]);
+  // Costa del Sol : la ville choisie met à jour le premier tronçon et la durée totale
+  var hm = function (m) { return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + ('0' + (m % 60)).slice(-2) : ''); };
+  plan.querySelectorAll('select[data-city]').forEach(function (sel) {
+    var panel = sel.closest('.panel'), leg = panel.querySelector('[data-city-leg]'), total = panel.querySelector('[data-total]');
+    sel.addEventListener('change', function () {
+      var m = Number(sel.value);
+      leg.style.setProperty('--f', m);
+      leg.querySelector('b').textContent = sel.options[sel.selectedIndex].text;
+      leg.querySelector('span').textContent = hm(m) + ' ' + sel.dataset.mode;
+      total.textContent = '≈ ' + hm(m + Number(sel.dataset.rest));
+      panel.classList.remove('go'); void panel.offsetWidth; panel.classList.add('go');
+    });
+  });
 });
 
 // Galerie : agrandissement, flèches clavier, Échap
@@ -56,6 +69,15 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
   form.querySelectorAll('[data-step]').forEach(function (b) {
     b.addEventListener('click', function () { var n = form.elements.people; n.value = Math.min(50, Math.max(1, (parseInt(n.value, 10) || 1) + Number(b.dataset.step))); });
   });
+  // Ville de départ : demandée (et obligatoire) uniquement pour la Costa del Sol
+  var tourSel = form.elements.tour, cityField = form.querySelector('[data-city-field]');
+  var syncCity = function () {
+    if (!cityField) return;
+    var on = tourSel.options[tourSel.selectedIndex].dataset.k === 'costadelsol', sel = cityField.querySelector('select');
+    cityField.hidden = !on; sel.required = on; sel.disabled = !on;
+  };
+  syncCity(); tourSel.addEventListener('change', syncCity);
+  form.addEventListener('reset', function () { setTimeout(syncCity, 0); });
   var status = form.querySelector('.status');
   var btn = form.querySelector('button[type=submit]');
   var label = btn.textContent;
@@ -64,6 +86,8 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var data = Object.fromEntries(new FormData(form).entries());
+    data.city = data.city || '';
+    var from = data.tour + (data.city ? ' (' + data.city + ')' : '');
     data.lang = form.dataset.lang;
     data.page = location.pathname;
     btn.disabled = true; btn.textContent = form.dataset.sending;
@@ -73,9 +97,9 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     if (ext && data.website) { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); btn.disabled = false; btn.textContent = label; return; }
     var payload = ext ? {
       access_key: form.dataset.key,
-      subject: '[Demande] ' + data.tour + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
+      subject: '[Demande] ' + from + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
       from_name: 'Site bleucitytour.com', replyto: data.email, botcheck: '',
-      Excursion: data.tour + ' → Chefchaouen', Date: data.date, Personnes: data.people, name: data.name, email: data.email,
+      Excursion: data.tour + ' → Chefchaouen', 'Ville de départ': data.city || '-', Date: data.date, Personnes: data.people, name: data.name, email: data.email,
       Telephone: data.phone || '-', 'Prise en charge': data.pickup || '-', message: data.message || '-', Langue: data.lang, Page: data.page
     } : data;
     // Délai maximum : si le service ne répond pas, on bascule sur WhatsApp / email plutôt que de laisser le client attendre
@@ -86,11 +110,11 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       .then(function (j) { if (ext && String(j.success) !== 'true') throw new Error('not accepted'); })
       .then(function () { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); })
       .catch(function () {
-        var lines = [data.tour + ' → Chefchaouen', data.date + ', ' + data.people + ' pax', data.name + ', ' + data.email + (data.phone ? ', ' + data.phone : ''), data.pickup, data.message].filter(Boolean).join('\n');
+        var lines = [from + ' → Chefchaouen', data.date + ', ' + data.people + ' pax', data.name + ', ' + data.email + (data.phone ? ', ' + data.phone : ''), data.pickup, data.message].filter(Boolean).join('\n');
         status.className = 'status fail'; status.textContent = form.dataset.fail + ' ';
         var add = function (href, text) { var a = document.createElement('a'); a.href = href; a.textContent = text; a.rel = 'noopener'; status.appendChild(a); };
         if (form.dataset.wa) add('https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(lines), 'WhatsApp');
-        add('mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(data.tour + ' → Chefchaouen, ' + data.date) + '&body=' + encodeURIComponent(lines), form.dataset.email);
+        add('mailto:' + form.dataset.email + '?subject=' + encodeURIComponent(from + ' → Chefchaouen, ' + data.date) + '&body=' + encodeURIComponent(lines), form.dataset.email);
       })
       .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
   });

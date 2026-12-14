@@ -8,7 +8,11 @@ import cfg from './site.config.mjs';
 const C = {};
 for (const l of cfg.langs) C[l] = (await import(`./content/${l}.mjs`)).default;
 const OUT = 'dist';
-const TOURS = ['tangier', 'marbella', 'malaga'];
+const TOURS = ['tangier', 'costadelsol'];
+// Anciennes fiches Marbella et Malaga, fusionnées dans la fiche Costa del Sol : redirigées en 301.
+const OLD = { es: ['excursion-chefchaouen-desde-marbella', 'excursion-chefchaouen-desde-malaga'], en: ['chefchaouen-tour-from-marbella', 'chefchaouen-tour-from-malaga'], fr: ['excursion-chefchaouen-depuis-marbella', 'excursion-chefchaouen-depuis-malaga'] };
+const CITIES = cfg.cities, CITY0 = CITIES.find((x) => x.id === cfg.defaultCity) || CITIES[0];
+const cityName = (l, x) => (x.names && x.names[l]) || x.name;
 const PAGES = ['home', ...TOURS, 'book', 'privacy'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugOf = (l, k) => (k === 'home' ? '' : TOURS.includes(k) ? C[l].tours[k].slug : C[l][k].slug);
@@ -25,7 +29,7 @@ const srcset = (src) => (src.startsWith('/') ? '' : ` srcset="${[480, 900, 1400,
 const pic = (p, alt, sizes, eager) => `<img src="${sized(p.src, 1400)}"${srcset(p.src)} sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const P = cfg.photos;
 const fmt = (m) => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
-const ROUTES = { tangier: [['tangier', 'car', 135]], marbella: [['marbella', 'car', 75], ['tarifa', 'ferry', 60], ['port', 'car', 135]], malaga: [['malaga', 'car', 120], ['tarifa', 'ferry', 60], ['port', 'car', 135]] };
+const ROUTES = { tangier: [['tangier', 'car', 135]], costadelsol: [['city', 'car', CITY0.min], ['tarifa', 'ferry', 60], ['port', 'car', 135]] };
 
 const price = (l, k) => {
   const t = C[l].t, p = cfg.prices[k];
@@ -108,8 +112,9 @@ const cards = (l, list) => `<div class="cards">${list.map((k) => { const tr = C[
 function planner(l) {
   const t = C[l].t, p = t.plan;
   const panel = (k, i) => { const legs = ROUTES[k], total = legs.reduce((a, x) => a + x[2], 0);
-    return `<div class="panel" id="plan-${k}" role="tabpanel" aria-labelledby="tab-${k}"${i ? ' hidden' : ''}><ol class="legs">${legs.map(([from, mode, m]) => `<li class="leg ${mode}" style="--f:${m}"><b>${p.stops[from]}</b><span>${fmt(m)} ${p[mode]}</span></li>`).join('')}<li class="leg end"><b>${p.stops.chaouen}</b></li><i class="run" aria-hidden="true"></i></ol>
-<p class="sum"><span>${p.total} <strong>≈ ${fmt(total)}</strong></span><a class="btn" href="${href(l, k)}">${t.seeTour}</a></p></div>`; };
+    const pickCity = k === 'costadelsol' ? `<label class="pick">${p.city}<select data-city data-rest="${total - legs[0][2]}" data-mode="${esc(p.car)}">${CITIES.map((x) => `<option value="${x.min}"${x === CITY0 ? ' selected' : ''}>${esc(cityName(l, x))}</option>`).join('')}</select></label>` : '';
+    return `<div class="panel" id="plan-${k}" role="tabpanel" aria-labelledby="tab-${k}"${i ? ' hidden' : ''}>${pickCity}<ol class="legs">${legs.map(([from, mode, m]) => `<li class="leg ${mode}"${from === 'city' ? ' data-city-leg' : ''} style="--f:${m}"><b>${from === 'city' ? esc(cityName(l, CITY0)) : p.stops[from]}</b><span>${fmt(m)} ${p[mode]}</span></li>`).join('')}<li class="leg end"><b>${p.stops.chaouen}</b></li><i class="run" aria-hidden="true"></i></ol>
+<p class="sum"><span>${p.total} <strong data-total>≈ ${fmt(total)}</strong></span><a class="btn" href="${href(l, k)}">${t.seeTour}</a></p></div>`; };
   return `<div class="plan" data-plan><div class="plan-head"><h2>${p.title}</h2><div class="tabs" role="tablist" aria-label="${p.title}">${TOURS.map((k, i) => `<button role="tab" id="tab-${k}" aria-controls="plan-${k}" aria-selected="${i ? 'false' : 'true'}"${i ? ' tabindex="-1"' : ''}>${C[l].tours[k].card}</button>`).join('')}</div></div>${TOURS.map(panel).join('')}<p class="hint">${p.note}</p></div>`;
 }
 const gallery = (l) => `<section class="wrap sec"><h2>${C[l].t.galleryTitle}</h2><p class="lead">${C[l].t.galleryLead}</p><div class="gal" data-gallery>${cfg.gallery.map((g) => `<a href="${sized(g.src, 1800)}" data-cap="${esc(g.alt[l])} — ${esc(g.by)}">${pic(g, g.alt[l], '(max-width:700px) 50vw, 280px')}</a>`).join('')}</div></section>`;
@@ -118,7 +123,8 @@ function form(l, preset) {
   const c = C[l], f = c.t.form;
   return `<form class="form" data-booking data-endpoint="${cfg.formEndpoint || ''}" data-key="${cfg.formKey || ''}" data-email="${cfg.email}" data-wa="${cfg.whatsapp}" data-lang="${l}" data-ok="${esc(f.ok)}" data-fail="${esc(f.fail)}" data-sending="${esc(f.sending)}" novalidate>
 <p class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
-<label>${f.tour}<select name="tour" required>${TOURS.map((k) => `<option value="${esc(c.tours[k].card)}"${k === preset ? ' selected' : ''}>${c.tours[k].card} → Chefchaouen</option>`).join('')}</select></label>
+<label>${f.tour}<select name="tour" required>${TOURS.map((k) => `<option value="${esc(c.tours[k].card)}" data-k="${k}"${k === preset ? ' selected' : ''}>${c.tours[k].card} → Chefchaouen</option>`).join('')}</select></label>
+<label data-city-field>${f.city}<select name="city"><option value="">${f.cityPick}</option>${CITIES.map((x) => `<option>${esc(cityName(l, x))}</option>`).join('')}<option>${f.cityOther}</option></select></label>
 <div class="two"><label>${f.date}<input type="date" name="date" required></label><label>${f.people}<span class="step"><button type="button" data-step="-1" aria-label="${c.t.less}">−</button><input type="number" name="people" min="1" max="50" value="2" required><button type="button" data-step="1" aria-label="${c.t.more}">+</button></span></label></div>
 <div class="two"><label>${f.name}<input name="name" autocomplete="name" required></label><label>${f.email}<input type="email" name="email" autocomplete="email" required></label></div>
 <label>${f.phone}<input type="tel" name="phone" autocomplete="tel"></label>
@@ -206,7 +212,7 @@ write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\n# Moteurs de re
 const E = C.en, priceLine = (k) => (cfg.prices[k] ? `from €${cfg.prices[k].amount} ${cfg.prices[k].unit === 'person' ? 'per person' : 'per vehicle'}` : 'price on request');
 write('llms.txt', `# ${cfg.brand}\n\n> ${E.t.tagline} Bookings by form, email (${cfg.email})${cfg.whatsapp ? ` or WhatsApp (+${cfg.whatsapp})` : ''}. Replies in English, Spanish and French.\n\n## Tours\n\n${TOURS.map((k) => `- [${E.tours[k].h1}](${abs(href('en', k))}): ${E.tours[k].desc} Price: ${priceLine(k)}.`).join('\n')}\n\n## Key facts\n\n${[...E.home.faq, ...TOURS.flatMap((k) => E.tours[k].faq.slice(0, 2))].map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n## Other languages\n\n${cfg.langs.filter((x) => x !== 'en').map((x) => `- [${C[x].langName}](${abs(href(x, 'home'))})`).join('\n')}\n\n## Booking\n\n- [${E.book.h1}](${abs(href('en', 'book'))}): ${E.book.desc}\n`);
 if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
-write('_redirects', `/ /${d}/ 302\n`);
+write('_redirects', `/ /${d}/ 302\n` + cfg.langs.flatMap((l) => (OLD[l] || []).flatMap((s) => [`/${l}/${s} ${href(l, 'costadelsol')} 301`, `/${l}/${s}/ ${href(l, 'costadelsol')} 301`])).join('\n') + '\n');
 write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/styles.css\n  Cache-Control: public, max-age=86400\n/app.js\n  Cache-Control: public, max-age=86400\n/img/*\n  Cache-Control: public, max-age=2592000\n`);
 // Icônes du site (même motif que le logo de l'en-tête) : fichiers de src/root copiés à la racine.
 if (fs.existsSync('src/root')) fs.cpSync('src/root', OUT, { recursive: true });

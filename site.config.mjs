@@ -19,17 +19,32 @@ export default {
   // Espagne : prix tout compris par personne, base 2 personnes, issu du tableur « Coûts et prix des excursions » (coût + 30 % de commission).
   prices: {
     tangier: { amount: 160, unit: 'vehicle' },
-    marbella: { amount: 870, unit: 'person' },
-    malaga: { amount: 870, unit: 'person' },
+    costadelsol: { amount: 870, unit: 'person' },
   },
+
+  // Villes de départ de la Costa del Sol, d'ouest en est : proposées dans le formulaire et dans le calculateur de trajet.
+  // min = minutes de route approximatives jusqu'au port de Tarifa. names = nom à afficher si différent selon la langue.
+  // defaultCity = ville affichée par défaut dans le calculateur.
+  cities: [
+    { id: 'estepona', name: 'Estepona', min: 65 },
+    { id: 'san-pedro', name: 'San Pedro de Alcántara', min: 70 },
+    { id: 'puerto-banus', name: 'Puerto Banús', min: 70 },
+    { id: 'marbella', name: 'Marbella', min: 75 },
+    { id: 'mijas', name: 'Mijas', min: 95 },
+    { id: 'fuengirola', name: 'Fuengirola', min: 95 },
+    { id: 'benalmadena', name: 'Benalmádena', min: 105 },
+    { id: 'torremolinos', name: 'Torremolinos', min: 110 },
+    { id: 'malaga', name: 'Málaga', names: { en: 'Malaga', fr: 'Malaga' }, min: 120 },
+    { id: 'nerja', name: 'Nerja', min: 165 },
+  ],
+  defaultCity: 'marbella',
 
   // Photos réelles de Chefchaouen (licences Unsplash et Pexels : usage commercial libre).
   // Pour utiliser vos propres photos : déposer le fichier dans src/img/ et mettre src: '/img/nom.jpg'.
   photos: {
     hero:     { src: 'https://images.pexels.com/photos/18765300/pexels-photo-18765300.jpeg', by: 'Ehsan H / Pexels' },
     tangier:  { src: 'https://images.unsplash.com/flagged/photo-1555169048-3c4845cfcf1c', by: 'Milad Alizadeh / Unsplash' },
-    marbella: { src: 'https://images.unsplash.com/photo-1538600838042-6a0c694ffab5', by: 'Mohammed / Unsplash' },
-    malaga:   { src: 'https://images.pexels.com/photos/30369931/pexels-photo-30369931.jpeg', by: 'Othmane Ettalbi / Pexels' },
+    costadelsol: { src: 'https://images.unsplash.com/photo-1538600838042-6a0c694ffab5', by: 'Mohammed / Unsplash' },
     cta:      { src: 'https://images.pexels.com/photos/18765299/pexels-photo-18765299.jpeg', by: 'Ehsan H / Pexels' },
   },
   gallery: [
