@@ -126,7 +126,7 @@ h3{font-weight:600;font-size:1.2rem;line-height:1.2}
 .foot{background:var(--night);color:#b9c7e4;padding:56px 0 24px;font-size:.95rem}.closer+.foot{border-top:1px solid #24376a}
 .foot .logo{color:#fff;margin-bottom:10px}.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.foot h2{font:600 1rem var(--body);color:#fff;letter-spacing:0}
 .foot a{display:block;color:#b9c7e4;text-decoration:none;padding:3px 0}.foot a:hover{color:#fff;text-decoration:underline}.legal{margin-top:36px;padding-top:18px;border-top:1px solid #24376a;font-size:.8rem;color:#8598bf}
-.wa{position:fixed;right:16px;bottom:16px;background:#1f9d55;color:#fff;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);z-index:15}
+.wa{position:fixed;right:16px;bottom:16px;background:#157a40;color:#fff;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:999px;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);z-index:15}
 
 @media(max-width:900px){
   .split{grid-template-columns:1fr;gap:40px}aside.box{position:static}.foot .cols{grid-template-columns:1fr;gap:26px}

@@ -23,11 +23,17 @@ const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replac
 const legal = (l) => (cfg.legalName ? `${cfg.brand}, ${C[l].t.tradeName} ${cfg.legalName}` : cfg.brand);
 
 // Photos : Unsplash / Pexels redimensionnées à la volée, ou fichier local (/img/…).
-const sized = (src, w, h) => src.includes('unsplash.com') ? `${src}?auto=format&fit=crop&q=70&w=${w}${h ? '&h=' + h : ''}`
-  : src.includes('pexels.com') ? `${src}?auto=compress&cs=tinysrgb&fit=crop&w=${w}${h ? '&h=' + h : ''}` : src;
-const srcset = (src) => (src.startsWith('/') ? '' : ` srcset="${[480, 900, 1400, 2000].map((w) => `${sized(src, w)} ${w}w`).join(', ')}"`);
+const sized = (src, w, h) => src.includes('unsplash.com') ? `${src}?auto=format&fit=crop&q=60&w=${w}${h ? '&h=' + h : ''}`
+  : src.includes('pexels.com') ? `${src}?auto=compress&cs=tinysrgb&fm=webp&q=60&fit=crop&w=${w}${h ? '&h=' + h : ''}` : src;
+// Images de partage (Open Graph, Schema.org) : JPEG, mieux accepté que WebP par les réseaux sociaux.
+const social = (src, w, h) => sized(src, w, h).replace('&fm=webp&q=60', '');
+const WIDTHS = [320, 480, 640, 900, 1400, 2000];
+const srcset = (src) => (src.startsWith('/') ? '' : ` srcset="${WIDTHS.map((w) => `${sized(src, w)} ${w}w`).join(', ')}"`);
 const pic = (p, alt, sizes, eager) => `<img src="${sized(p.src, 1400)}"${srcset(p.src)} sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const P = cfg.photos;
+// Polices chargées sans bloquer l'affichage ; feuille de style du site intégrée dans chaque page (une requête de moins).
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap';
+const CSS = fs.readFileSync(path.join('src', 'styles.css'), 'utf8').replace(/\n+/g, '').trim();
 const fmt = (m) => `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') : ''}`;
 const ROUTES = { tangier: [['tangier', 'car', 135]], costadelsol: [['city', 'car', CITY0.min], ['tarifa', 'ferry', 60], ['port', 'car', 135]] };
 
@@ -57,21 +63,20 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(url)}">
 <meta property="og:locale" content="${c.locale}">
-<meta property="og:image" content="${sized(P.hero.src, 1200, 630)}">
+<meta property="og:image" content="${social(P.hero.src, 1200, 630)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d4fb8">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+${hero && !hero.src.startsWith('/') ? `<link rel="preconnect" href="${new URL(hero.src).origin}">` : ''}
+${hero ? `<link rel="preload" as="image" fetchpriority="high" href="${sized(hero.src, 1400)}" imagesrcset="${WIDTHS.map((w) => `${sized(hero.src, w)} ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preconnect" href="https://images.pexels.com">
-${hero ? `<link rel="preload" as="image" href="${sized(hero.src, 1400)}" imagesrcset="${[480, 900, 1400, 2000].map((w) => `${sized(hero.src, w)} ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
+<link rel="preload" as="style" href="${FONTS}" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
 <script>document.documentElement.className='js'</script>
-<link rel="stylesheet" href="/styles.css?v=${ver('styles.css')}">
+<style>${CSS}</style>
 ${[...schema.map(ld), ...crumbs].join('\n')}
 </head>
 <body class="${hero ? 'has-hero' : ''}${bar ? ' has-bar' : ''}">
@@ -141,7 +146,7 @@ function form(l, preset) {
 function home(l) {
   const c = C[l], h = c.home, t = c.t;
   const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, ...(cfg.legalName ? { legalName: cfg.legalName } : {}), url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
-    logo: abs('/icon-192.png'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
+    logo: abs('/icon-192.png'), image: social(P.hero.src, 1200, 630), inLanguage: l,
     priceRange: '€€', address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' },
     areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }, { '@type': 'AdministrativeArea', name: 'Costa del Sol' }],
     knowsLanguage: ['es', 'en', 'fr'],
@@ -161,8 +166,8 @@ ${faqBlock(t, h.faq)}
 
 function tour(l, k) {
   const c = C[l], t = c.t, tr = c.tours[k], p = cfg.prices[k];
-  const trip = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tr.h1, image: sized(P[k].src, 1200, 800), description: tr.desc, url: abs(href(l, k)), inLanguage: l,
-    provider: { '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), image: sized(P.hero.src, 1200, 630), email: cfg.email, priceRange: '€€',
+  const trip = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tr.h1, image: social(P[k].src, 1200, 800), description: tr.desc, url: abs(href(l, k)), inLanguage: l,
+    provider: { '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, url: abs(href(l, 'home')), image: social(P.hero.src, 1200, 630), email: cfg.email, priceRange: '€€',
       address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' }, ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp } : {}) },
     touristType: 'Private tour',
     itinerary: { '@type': 'ItemList', itemListElement: tr.itinerary.map(([n, d], i) => ({ '@type': 'ListItem', position: i + 1, name: n, description: d })) },
@@ -242,7 +247,7 @@ const E = C.en, priceLine = (k) => (cfg.prices[k] ? `from €${cfg.prices[k].amo
 write('llms.txt', `# ${cfg.brand}\n\n> ${E.t.tagline} Bookings by form, email (${cfg.email})${cfg.whatsapp ? ` or WhatsApp (+${cfg.whatsapp})` : ''}. Replies in English, Spanish and French.\n\n## Tours\n\n${TOURS.map((k) => `- [${E.tours[k].h1}](${abs(href('en', k))}): ${E.tours[k].desc} Price: ${priceLine(k)}.`).join('\n')}\n\n## Key facts\n\n${[...E.home.faq, ...TOURS.flatMap((k) => E.tours[k].faq.slice(0, 2))].map(([q, a]) => `- ${q} ${a}`).join('\n')}\n\n## Other languages\n\n${cfg.langs.filter((x) => x !== 'en').map((x) => `- [${C[x].langName}](${abs(href(x, 'home'))})`).join('\n')}\n\n## Booking\n\n- [${E.book.h1}](${abs(href('en', 'book'))}): ${E.book.desc}\n`);
 if (cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);
 write('_redirects', `/ /${d}/ 302\n` + cfg.langs.flatMap((l) => (OLD[l] || []).flatMap((s) => [`/${l}/${s} ${href(l, 'costadelsol')} 301`, `/${l}/${s}/ ${href(l, 'costadelsol')} 301`])).join('\n') + '\n');
-write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/styles.css\n  Cache-Control: public, max-age=86400\n/app.js\n  Cache-Control: public, max-age=86400\n/img/*\n  Cache-Control: public, max-age=2592000\n`);
+write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/styles.css\n  Cache-Control: public, max-age=86400\n/app.js\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n`);
 // Icônes du site (même motif que le logo de l'en-tête) : fichiers de src/root copiés à la racine.
 if (fs.existsSync('src/root')) fs.cpSync('src/root', OUT, { recursive: true });
 for (const f of ['styles.css', 'app.js']) fs.copyFileSync(path.join('src', f), path.join(OUT, f));
