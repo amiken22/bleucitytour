@@ -13,7 +13,7 @@ const TOURS = ['tangier', 'costadelsol'];
 const OLD = { es: ['excursion-chefchaouen-desde-marbella', 'excursion-chefchaouen-desde-malaga'], en: ['chefchaouen-tour-from-marbella', 'chefchaouen-tour-from-malaga'], fr: ['excursion-chefchaouen-depuis-marbella', 'excursion-chefchaouen-depuis-malaga'] };
 const CITIES = cfg.cities, CITY0 = CITIES.find((x) => x.id === cfg.defaultCity) || CITIES[0];
 const cityName = (l, x) => (x.names && x.names[l]) || x.name;
-const PAGES = ['home', ...TOURS, 'book', 'privacy'];
+const PAGES = ['home', ...TOURS, 'inclusive', 'book', 'terms', 'privacy'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugOf = (l, k) => (k === 'home' ? '' : TOURS.includes(k) ? C[l].tours[k].slug : C[l][k].slug);
 const href = (l, k) => `/${l}/${slugOf(l, k) ? slugOf(l, k) + '/' : ''}`;
@@ -81,6 +81,7 @@ ${[...schema.map(ld), ...crumbs].join('\n')}
     <a class="logo" href="${href(l, 'home')}"><span class="mark" aria-hidden="true"></span>${esc(cfg.brand)}</a>
     <nav aria-label="${t.menu}">
       ${TOURS.map((k) => `<a href="${href(l, k)}"${k === key ? ' aria-current="page"' : ''}>${c.tours[k].card}</a>`).join('')}
+      <a href="${href(l, 'inclusive')}"${key === 'inclusive' ? ' aria-current="page"' : ''}>${c.inclusive.nav}</a>
       <a class="btn sm" href="${href(l, 'book')}">${t.book}</a>
     </nav>
     <div class="langs">${cfg.langs.map((x) => `<a href="${href(x, key)}" hreflang="${x}" lang="${x}"${x === l ? ' aria-current="true"' : ''} title="${C[x].langName}">${x.toUpperCase()}</a>`).join('')}</div>
@@ -93,7 +94,8 @@ ${body}
   <div class="wrap cols">
     <div><p class="logo"><span class="mark" aria-hidden="true"></span>${esc(cfg.brand)}</p><p>${t.tagline}</p></div>
     <div><h2>${t.tours}</h2>${TOURS.map((k) => `<a href="${href(l, k)}">${c.tours[k].card}</a>`).join('')}</div>
-    <div><h2>${t.book}</h2><a href="${href(l, 'book')}">${c.book.h1}</a><a href="mailto:${cfg.email}">${cfg.email}</a>${cfg.whatsapp ? `<a href="${wa()}" rel="noopener">${t.whatsapp}</a>` : ''}<a href="${href(l, 'privacy')}">${t.privacy}</a></div>
+    <div><h2>${t.book}</h2><a href="${href(l, 'book')}">${c.book.h1}</a><a href="mailto:${cfg.email}">${cfg.email}</a>${cfg.whatsapp ? `<a href="${wa()}" rel="noopener">${t.whatsapp}</a>` : ''}</div>
+    <div><h2>${t.info}</h2><a href="${href(l, 'inclusive')}">${c.inclusive.nav}</a><a href="${href(l, 'terms')}">${t.terms}</a><a href="${href(l, 'privacy')}">${t.privacy}</a></div>
   </div>
   <p class="wrap legal">© ${new Date().getFullYear()} ${esc(legal(l))}. ${t.rights} ${t.credits} : ${[...new Set([...Object.values(P), ...cfg.gallery].map((x) => x.by))].join(', ')}.</p>
 </footer>
@@ -131,7 +133,7 @@ function form(l, preset) {
 <label>${f.pickup}<input name="pickup"></label>
 <label>${f.message}<textarea name="message" rows="3"></textarea></label>
 <button class="btn" type="submit">${f.send}</button>
-<p class="hint">${f.note} ${f.consent} <a href="${href(l, 'privacy')}">${c.t.privacy}</a></p>
+<p class="hint">${f.note} ${f.consent} <a href="${href(l, 'privacy')}">${c.t.privacy}</a> · <a href="${href(l, 'terms')}">${c.t.terms}</a></p>
 <div class="status" role="status" aria-live="polite"></div>
 </form>`;
 }
@@ -171,6 +173,7 @@ function tour(l, k) {
 <div>
 <h2>${t.itinerary}</h2><ol class="route">${tr.itinerary.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
 <div class="inc"><div><h2>${t.included}</h2><ul class="yes">${tr.included.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h2>${t.notIncluded}</h2><ul class="no">${tr.notIncluded.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>
+<p class="seeinc"><a href="${href(l, 'inclusive')}">${t.seeInclusive}</a></p>
 </div>
 <aside class="box" id="book"><h2>${t.bookNow}</h2>${price(l, k)}${form(l, k)}</aside>
 </section>
@@ -188,6 +191,32 @@ function book(l) {
   return layout(l, 'book', { title: b.title, desc: b.desc, body });
 }
 
+const fill = (l, s) => esc(s).replaceAll('{legal}', esc(legal(l))).replaceAll('{email}', `<a href="mailto:${cfg.email}">${cfg.email}</a>`)
+  .replaceAll('{cds}', cfg.prices.costadelsol ? cfg.prices.costadelsol.amount : '')
+  .replaceAll('{inclusive}', `<a href="${href(l, 'inclusive')}">${esc(C[l].inclusive.nav)}</a>`).replaceAll('{privacy}', `<a href="${href(l, 'privacy')}">${esc(C[l].privacy.h1.toLowerCase())}</a>`);
+
+// Page « tout compris » : ce que couvre chaque formule (listes reprises des fiches), puis une FAQ par service.
+function inclusive(l) {
+  const c = C[l], t = c.t, b = c.inclusive;
+  const plan = (x) => { const tr = c.tours[x.tour]; return `<section class="inc-plan"><h2>${esc(x.h)}</h2><p>${fill(l, x.p)}</p>
+<div class="inc"><div><h3>${t.included}</h3><ul class="yes">${tr.included.map((y) => `<li>${y}</li>`).join('')}</ul></div><div><h3>${t.notIncluded}</h3><ul class="no">${tr.notIncluded.map((y) => `<li>${y}</li>`).join('')}</ul></div></div>
+<p><a class="btn" href="${href(l, x.tour)}">${t.seeTour}</a></p></section>`; };
+  const service = (x) => `<section class="svc"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><div class="faq">${x.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
+  const body = `<section class="wrap narrow page"><h1>${esc(b.h1)}</h1><p class="lead">${esc(b.lead)}</p>
+${b.plans.map(plan).join('\n')}
+<h2>${esc(b.servicesTitle)}</h2><p>${esc(b.servicesLead)}</p>
+${b.services.map(service).join('\n')}
+<p class="hint">${esc(b.termsNote)} <a href="${href(l, 'terms')}">${esc(t.terms.toLowerCase())}</a>.</p>
+<p class="acts"><a class="btn sun" href="${href(l, 'book')}">${t.askQuote}</a></p></section>`;
+  return layout(l, 'inclusive', { title: b.title, desc: b.desc, body, schema: [faqLd(b.services.flatMap((x) => x.faq))] });
+}
+
+function terms(l) {
+  const p = C[l].terms;
+  const body = `<section class="wrap narrow page prose"><h1>${esc(p.h1)}</h1><p class="hint">${esc(p.updated)}</p>${p.body.map(([a, b]) => `<h2>${esc(a)}</h2><p>${fill(l, b)}</p>`).join('')}</section>`;
+  return layout(l, 'terms', { title: p.title, desc: p.desc, body });
+}
+
 function privacy(l) {
   const p = C[l].privacy, fill = (s) => esc(s).replaceAll('{legal}', esc(legal(l))).replaceAll('{email}', `<a href="mailto:${cfg.email}">${cfg.email}</a>`);
   const body = `<section class="wrap narrow page prose"><h1>${p.h1}</h1>${p.body.map(([a, b]) => `<h2>${a}</h2><p>${fill(b)}</p>`).join('')}</section>`;
@@ -197,7 +226,7 @@ function privacy(l) {
 // ── écriture ────────────────────────────────────────────────
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
-const render = { home, book, privacy };
+const render = { home, book, privacy, inclusive, terms };
 for (const l of cfg.langs) for (const k of PAGES) write(href(l, k) + 'index.html', TOURS.includes(k) ? tour(l, k) : render[k](l));
 
 const d = cfg.defaultLang;

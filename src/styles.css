@@ -119,6 +119,7 @@ h3{font-weight:600;font-size:1.2rem;line-height:1.2}
 .step button{border:0;border-radius:10px;background:var(--night);color:#fff;font-size:1.3rem;cursor:pointer}.step button:hover{background:var(--blue)}
 .form .btn{width:100%;padding:15px}.form .hint{margin:0}
 .status:empty{display:none}.status{padding:13px 15px;border-radius:10px;font-size:.95rem}.status.ok{background:#dff3e5;color:#14502a}.status.fail{background:#fff0d6;color:#6b4300}.status a{font-weight:600;margin-right:14px}
+.inc-plan{margin-top:44px;padding:26px 28px;background:#fff;border:1px solid var(--line);border-radius:22px}.inc-plan h2{font-size:1.45rem;margin-top:0}.inc h3{font-size:1.1rem}.inc-plan .btn{margin-top:8px}.inc-plan+h2{margin-top:56px}.svc{margin-top:34px}.svc h3{font-size:1.3rem}.seeinc{margin-top:18px;font-weight:600}.page .acts{margin-top:34px}
 .page{padding-top:64px;padding-bottom:72px}.page .box{margin-top:26px}.alt{text-align:center;margin-top:22px}.prose h2{font-size:1.3rem;margin-top:1.6em}.center{text-align:center}.center .acts{justify-content:center}
 .mbar{display:none}
 
