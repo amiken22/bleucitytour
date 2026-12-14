@@ -1,6 +1,6 @@
 # bleucitytour.com
 
-Site statique trilingue (ES / EN / FR) — excursions privées à Chefchaouen depuis Tanger, Marbella et Malaga.
+Site statique trilingue (ES / EN / FR) — excursions privées à Chefchaouen depuis Tanger et la Costa del Sol (pages Marbella et Malaga, prise en charge partout sur la côte).
 Aucune dépendance : `node build.mjs` génère `dist/`.
 
 ## Où modifier quoi

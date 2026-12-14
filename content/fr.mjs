@@ -25,10 +25,10 @@ export default {
     },
   },
   home: {
-    title: 'Excursion à Chefchaouen depuis Tanger, Marbella et Malaga | Bleu City Tour',
-    desc: 'Excursions privées à Chefchaouen, la ville bleue : départ de Tanger, ou de Marbella et Malaga en ferry. Chauffeur privé, horaires à votre convenance.',
+    title: 'Excursion à Chefchaouen depuis Tanger et la Costa del Sol | Bleu City Tour',
+    desc: 'Excursions privées à Chefchaouen, la ville bleue : départ de Tanger, ou de toute la Costa del Sol (Marbella, Malaga, Estepona, Fuengirola…) en ferry. Chauffeur privé, horaires à votre convenance.',
     h1: 'Chefchaouen, la ville bleue, en excursion privée',
-    lead: 'Départ de Tanger, ou prise en charge au port si vous arrivez en ferry de Marbella ou de Malaga. Votre véhicule, votre chauffeur, votre rythme.',
+    lead: 'Départ de Tanger, ou de votre hôtel partout sur la Costa del Sol, ferry compris. Votre véhicule, votre chauffeur, votre rythme.',
     toursTitle: 'Choisissez votre point de départ',
     whyTitle: 'Pourquoi voyager avec nous',
     why: [
@@ -46,6 +46,7 @@ export default {
     faq: [
       ['Combien de temps faut-il de Tanger à Chefchaouen ?', 'Environ 2 h à 2 h 15 de route dans chaque sens (115 km environ), selon la circulation et les arrêts.'],
       ["Peut-on visiter Chefchaouen depuis l'Espagne en une journée ?", "Depuis l'Espagne, nous proposons un forfait 2 jours et 1 nuit tout compris : transfert depuis votre hôtel, ferry, riad, repas et visite guidée inclus. Pour une seule journée, demandez-nous un devis."],
+      ["D'où partez-vous sur la Costa del Sol ?", "De votre hôtel ou de votre logement, où qu'il soit sur la Costa del Sol : Malaga, Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella, Estepona et les environs. Indiquez votre adresse dans la demande et nous confirmons l'heure de prise en charge et le prix."],
       ["L'excursion est-elle privée ?", 'Oui. Le véhicule et le chauffeur sont réservés à votre groupe.'],
       ['Faut-il un passeport ?', "Oui, un passeport en cours de validité pour entrer au Maroc. Vérifiez les conditions d'entrée selon votre nationalité avant de partir."],
       ["Puis-je annuler ?", "Oui. L'annulation est gratuite jusqu'à 72 h avant le départ."],
@@ -82,11 +83,11 @@ export default {
     },
     marbella: {
       slug: 'excursion-chefchaouen-depuis-marbella',
-      card: 'Depuis Marbella', cardText: "Forfait 2 jours tout compris : transfert depuis votre hôtel, ferry, riad et repas inclus.",
+      card: 'Depuis Marbella', cardText: "Forfait 2 jours tout compris : transfert depuis votre hôtel à Marbella ou ailleurs sur la Costa del Sol, ferry, riad et repas inclus.",
       title: 'Excursion à Chefchaouen depuis Marbella, 2 jours | Bleu City Tour',
       desc: "Chefchaouen depuis Marbella en 2 jours, tout compris : transfert privé depuis votre hôtel, ferry Tarifa–Tanger, riad, repas et visite guidée inclus.",
       h1: 'Excursion à Chefchaouen depuis Marbella',
-      lead: "Deux jours dans la ville bleue, tout compris : prise en charge à votre hôtel à Marbella, ferry depuis Tarifa, chauffeur privé, riad, repas et visite guidée.",
+      lead: "Deux jours dans la ville bleue, tout compris : prise en charge à votre hôtel à Marbella ou ailleurs sur la Costa del Sol (Puerto Banús, San Pedro, Estepona…), ferry depuis Tarifa, chauffeur privé, riad, repas et visite guidée.",
       facts: [["Durée", "2 jours / 1 nuit"], ["Marbella–Tarifa", "1 h 15 de route env., transfert inclus"], ["Tout compris", "Ferry, riad, repas et visites guidées"], ["Annulation", "Gratuite jusqu'à 72 h avant"]],
       itinerary: [
         ["Jour 1 · Prise en charge à Marbella", "Un chauffeur privé vient vous chercher à votre hôtel et vous conduit au port de Tarifa, à 1 h 15 de route environ. Nous prévoyons de l'avance pour le contrôle des passeports."],
@@ -102,17 +103,18 @@ export default {
         ["Le prix change-t-il selon la taille du groupe ?", "Le prix affiché est par personne pour 2 voyageurs. Il baisse à partir de 3 personnes : indiquez la taille de votre groupe et nous vous envoyons le prix exact."],
         ['Quels documents faut-il ?', 'Un passeport en cours de validité. Vérifiez les conditions d\'entrée au Maroc selon votre nationalité, ainsi que votre droit de retour en Espagne.'],
         ['Et si le ferry est annulé à cause du vent ?', 'Cela arrive quelques jours par an dans le détroit. Prévenez-nous dès que vous le savez et nous cherchons une autre date avec vous.'],
+        ["Je ne loge pas à Marbella : pouvez-vous venir me chercher ?", "Oui. Nous venons vous chercher à votre hôtel partout sur la Costa del Sol : Puerto Banús, San Pedro de Alcántara, Estepona, Mijas, Fuengirola et les environs. Indiquez votre adresse dans la demande et nous confirmons l'heure de prise en charge et le prix."],
         ['Est-ce faisable en une seule journée ?', 'Le forfait dure 2 jours et 1 nuit, la meilleure façon d\'en profiter. Si vous n\'avez qu\'une journée, écrivez-nous et nous préparons un devis.'],
         ["Puis-je annuler ?", "Oui. L'annulation est gratuite jusqu'à 72 h avant le départ."],
       ],
     },
     malaga: {
       slug: 'excursion-chefchaouen-depuis-malaga',
-      card: 'Depuis Malaga', cardText: "Forfait 2 jours tout compris : transfert depuis votre hôtel, ferry, riad et repas inclus.",
+      card: 'Depuis Malaga', cardText: "Forfait 2 jours tout compris : transfert depuis votre hôtel à Malaga ou ailleurs sur la Costa del Sol, ferry, riad et repas inclus.",
       title: 'Excursion à Chefchaouen depuis Malaga en 2 jours | Bleu City Tour',
       desc: "Chefchaouen depuis Malaga en 2 jours, tout compris : transfert privé depuis votre hôtel, ferry Tarifa–Tanger, riad, repas et visite guidée inclus.",
       h1: 'Excursion à Chefchaouen depuis Malaga',
-      lead: "Deux jours dans la ville bleue, tout compris : prise en charge à votre hôtel à Malaga, ferry depuis Tarifa, chauffeur privé, riad, repas et visite guidée.",
+      lead: "Deux jours dans la ville bleue, tout compris : prise en charge à votre hôtel à Malaga ou ailleurs sur la Costa del Sol (Torremolinos, Benalmádena, Fuengirola…), ferry depuis Tarifa, chauffeur privé, riad, repas et visite guidée.",
       facts: [["Durée", "2 jours / 1 nuit"], ["Malaga–Tarifa", "2 h de route env., transfert inclus"], ["Tout compris", "Ferry, riad, repas et visites guidées"], ["Annulation", "Gratuite jusqu'à 72 h avant"]],
       itinerary: [
         ["Jour 1 · Prise en charge à Malaga", "Un chauffeur privé vient vous chercher à votre hôtel et vous conduit au port de Tarifa, à 2 h de route environ. Nous prévoyons de l'avance pour le contrôle des passeports."],
@@ -128,6 +130,7 @@ export default {
         ["Le prix change-t-il selon la taille du groupe ?", "Le prix affiché est par personne pour 2 voyageurs. Il baisse à partir de 3 personnes : indiquez la taille de votre groupe et nous vous envoyons le prix exact."],
         ['Quels documents faut-il ?', 'Un passeport en cours de validité. Vérifiez les conditions d\'entrée au Maroc selon votre nationalité, ainsi que votre droit de retour en Espagne.'],
         ['Et si le ferry est annulé à cause du vent ?', 'Cela arrive quelques jours par an dans le détroit. Prévenez-nous dès que vous le savez et nous cherchons une autre date avec vous.'],
+        ["Je ne loge pas à Malaga : pouvez-vous venir me chercher ?", "Oui. Nous venons vous chercher à votre hôtel partout sur la Costa del Sol : Torremolinos, Benalmádena, Fuengirola, Mijas et les environs. Indiquez votre adresse dans la demande et nous confirmons l'heure de prise en charge et le prix."],
         ['Peut-on ajouter Tétouan ?', 'Oui, un arrêt à Tétouan en chemin est possible. Dites-le dans votre demande et nous ajustons le devis.'],
         ["Puis-je annuler ?", "Oui. L'annulation est gratuite jusqu'à 72 h avant le départ."],
       ],
@@ -136,7 +139,7 @@ export default {
   book: {
     slug: 'reserver',
     title: 'Réserver une excursion à Chefchaouen | Bleu City Tour',
-    desc: "Demandez votre excursion privée à Chefchaouen depuis Tanger, Marbella ou Malaga. Aucun paiement à l'avance : nous confirmons la disponibilité et le prix.",
+    desc: "Demandez votre excursion privée à Chefchaouen depuis Tanger, Marbella, Malaga ou toute la Costa del Sol. Aucun paiement à l'avance : nous confirmons la disponibilité et le prix.",
     h1: 'Demandez votre excursion',
     lead: 'Indiquez la date, le nombre de personnes et le lieu de prise en charge. Nous répondons avec la disponibilité et un prix ferme.',
   },

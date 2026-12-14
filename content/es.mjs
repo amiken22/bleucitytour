@@ -25,10 +25,10 @@ export default {
     },
   },
   home: {
-    title: 'Excursión a Chefchaouen desde Tánger, Marbella y Málaga | Bleu City Tour',
-    desc: 'Excursiones privadas a Chefchaouen, la ciudad azul: salida desde Tánger, o desde Marbella y Málaga cruzando en ferry. Conductor privado, horario a tu medida.',
+    title: 'Excursión a Chefchaouen desde Tánger y la Costa del Sol | Bleu City Tour',
+    desc: 'Excursiones privadas a Chefchaouen, la ciudad azul: salida desde Tánger, o desde toda la Costa del Sol (Marbella, Málaga, Estepona, Fuengirola…) cruzando en ferry. Conductor privado, horario a tu medida.',
     h1: 'Chefchaouen, la ciudad azul, en excursión privada',
-    lead: 'Salimos desde Tánger, y te recogemos en el puerto si vienes en ferry desde Marbella o Málaga. Tu vehículo, tu conductor, tu ritmo.',
+    lead: 'Salimos desde Tánger, o desde tu hotel en cualquier punto de la Costa del Sol, con el ferry incluido. Tu vehículo, tu conductor, tu ritmo.',
     toursTitle: 'Elige tu punto de salida',
     whyTitle: 'Por qué viajar con nosotros',
     why: [
@@ -45,6 +45,7 @@ export default {
     ],
     faq: [
       ['¿Cuánto se tarda de Tánger a Chefchaouen?', 'Unas 2 h a 2 h 15 por carretera en cada sentido (unos 115 km), según el tráfico y las paradas.'],
+      ["¿Desde qué puntos de la Costa del Sol salís?", "Desde tu hotel o alojamiento, esté donde esté en la Costa del Sol: Málaga, Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella, Estepona y alrededores. Indícanos tu dirección en la solicitud y te confirmamos la hora de recogida y el precio."],
       ["¿Se puede ir a Chefchaouen desde España en un día?", "Desde España proponemos un paquete de 2 días y 1 noche todo incluido: traslado desde tu hotel, ferry, riad, comidas y visita guiada. Para un solo día, pídenos presupuesto."],
       ['¿La excursión es privada?', 'Sí. El vehículo y el conductor son solo para tu grupo.'],
       ['¿Hace falta pasaporte?', 'Sí, pasaporte en vigor para entrar en Marruecos. Comprueba los requisitos de entrada según tu nacionalidad antes de viajar.'],
@@ -82,11 +83,11 @@ export default {
     },
     marbella: {
       slug: 'excursion-chefchaouen-desde-marbella',
-      card: 'Desde Marbella', cardText: "Paquete de 2 días todo incluido: traslado desde tu hotel, ferry, riad y comidas.",
+      card: 'Desde Marbella', cardText: "Paquete de 2 días todo incluido: traslado desde tu hotel en Marbella o en otro punto de la Costa del Sol, ferry, riad y comidas.",
       title: 'Excursión a Chefchaouen desde Marbella, 2 días | Bleu City Tour',
       desc: "Chefchaouen desde Marbella en 2 días, todo incluido: traslado privado desde tu hotel, ferry Tarifa–Tánger, riad, comidas y visita guiada.",
       h1: 'Excursión a Chefchaouen desde Marbella',
-      lead: "Dos días en la ciudad azul, todo incluido: recogida en tu hotel de Marbella, ferry desde Tarifa, conductor privado, riad, comidas y visita guiada.",
+      lead: "Dos días en la ciudad azul, todo incluido: recogida en tu hotel de Marbella o de otro punto de la Costa del Sol (Puerto Banús, San Pedro, Estepona…), ferry desde Tarifa, conductor privado, riad, comidas y visita guiada.",
       facts: [["Duración", "2 días / 1 noche"], ["Marbella–Tarifa", "1 h 15 aprox. por carretera, traslado incluido"], ["Todo incluido", "Ferry, riad, comidas y visitas guiadas"], ["Cancelación", "Gratuita hasta 72 h antes"]],
       itinerary: [
         ["Día 1 · Recogida en Marbella", "Un conductor privado te recoge en tu hotel y te lleva al puerto de Tarifa, a 1 h 15 aproximadamente por carretera. Salimos con margen para el control de pasaportes."],
@@ -102,17 +103,18 @@ export default {
         ["¿Cambia el precio según el tamaño del grupo?", "El precio indicado es por persona para 2 viajeros. Baja a partir de 3 personas: dinos cuántos sois y te enviamos el precio exacto."],
         ['¿Qué documentación necesito?', 'Pasaporte en vigor. Comprueba los requisitos de entrada en Marruecos según tu nacionalidad y que puedas volver a entrar en España.'],
         ['¿Y si se cancela el ferry por viento?', 'Ocurre algunos días al año en el Estrecho. Avísanos en cuanto lo sepas y buscamos otra fecha contigo.'],
+        ["No me alojo en Marbella, ¿podéis recogerme?", "Sí. Te recogemos en tu hotel en cualquier punto de la Costa del Sol: Puerto Banús, San Pedro de Alcántara, Estepona, Mijas, Fuengirola y alrededores. Indícanos tu dirección en la solicitud y te confirmamos la hora de recogida y el precio."],
         ['¿Se puede hacer en un solo día?', 'El paquete es de 2 días y 1 noche, que es como mejor se disfruta. Si solo tienes un día, escríbenos y te preparamos un presupuesto.'],
         ["¿Puedo cancelar?", "Sí. La cancelación es gratuita hasta 72 horas antes de la salida."],
       ],
     },
     malaga: {
       slug: 'excursion-chefchaouen-desde-malaga',
-      card: 'Desde Málaga', cardText: "Paquete de 2 días todo incluido: traslado desde tu hotel, ferry, riad y comidas.",
+      card: 'Desde Málaga', cardText: "Paquete de 2 días todo incluido: traslado desde tu hotel en Málaga o en otro punto de la Costa del Sol, ferry, riad y comidas.",
       title: 'Excursión a Chefchaouen desde Málaga en 2 días | Bleu City Tour',
       desc: "Chefchaouen desde Málaga en 2 días, todo incluido: traslado privado desde tu hotel, ferry Tarifa–Tánger, riad, comidas y visita guiada.",
       h1: 'Excursión a Chefchaouen desde Málaga',
-      lead: "Dos días en la ciudad azul, todo incluido: recogida en tu hotel de Málaga, ferry desde Tarifa, conductor privado, riad, comidas y visita guiada.",
+      lead: "Dos días en la ciudad azul, todo incluido: recogida en tu hotel de Málaga o de otro punto de la Costa del Sol (Torremolinos, Benalmádena, Fuengirola…), ferry desde Tarifa, conductor privado, riad, comidas y visita guiada.",
       facts: [["Duración", "2 días / 1 noche"], ["Málaga–Tarifa", "2 h aprox. por carretera, traslado incluido"], ["Todo incluido", "Ferry, riad, comidas y visitas guiadas"], ["Cancelación", "Gratuita hasta 72 h antes"]],
       itinerary: [
         ["Día 1 · Recogida en Málaga", "Un conductor privado te recoge en tu hotel y te lleva al puerto de Tarifa, a 2 h aproximadamente por carretera. Salimos con margen para el control de pasaportes."],
@@ -128,6 +130,7 @@ export default {
         ["¿Cambia el precio según el tamaño del grupo?", "El precio indicado es por persona para 2 viajeros. Baja a partir de 3 personas: dinos cuántos sois y te enviamos el precio exacto."],
         ['¿Qué documentación necesito?', 'Pasaporte en vigor. Comprueba los requisitos de entrada en Marruecos según tu nacionalidad y que puedas volver a entrar en España.'],
         ['¿Y si se cancela el ferry por viento?', 'Ocurre algunos días al año en el Estrecho. Avísanos en cuanto lo sepas y buscamos otra fecha contigo.'],
+        ["No me alojo en Málaga, ¿podéis recogerme?", "Sí. Te recogemos en tu hotel en cualquier punto de la Costa del Sol: Torremolinos, Benalmádena, Fuengirola, Mijas y alrededores. Indícanos tu dirección en la solicitud y te confirmamos la hora de recogida y el precio."],
         ['¿Puedo añadir Tetuán?', 'Sí, se puede parar en Tetuán de camino. Dínoslo en la solicitud y ajustamos el presupuesto.'],
         ["¿Puedo cancelar?", "Sí. La cancelación es gratuita hasta 72 horas antes de la salida."],
       ],
@@ -136,7 +139,7 @@ export default {
   book: {
     slug: 'reservar',
     title: 'Reservar excursión a Chefchaouen | Bleu City Tour',
-    desc: 'Solicita tu excursión privada a Chefchaouen desde Tánger, Marbella o Málaga. Sin pago por adelantado: confirmamos disponibilidad y precio.',
+    desc: 'Solicita tu excursión privada a Chefchaouen desde Tánger, Marbella, Málaga o cualquier punto de la Costa del Sol. Sin pago por adelantado: confirmamos disponibilidad y precio.',
     h1: 'Solicita tu excursión',
     lead: 'Cuéntanos fecha, personas y punto de recogida. Te respondemos con disponibilidad y precio cerrado.',
   },

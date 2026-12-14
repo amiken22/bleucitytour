@@ -25,10 +25,10 @@ export default {
     },
   },
   home: {
-    title: 'Chefchaouen Tours from Tangier, Marbella & Malaga | Bleu City Tour',
-    desc: 'Private tours to Chefchaouen, the blue city: day trips from Tangier, or from Marbella and Malaga by ferry. Private driver, your own schedule.',
+    title: 'Chefchaouen Tours from Tangier & the Costa del Sol | Bleu City Tour',
+    desc: 'Private tours to Chefchaouen, the blue city: day trips from Tangier, or from anywhere on the Costa del Sol (Marbella, Malaga, Estepona, Fuengirola…) by ferry. Private driver, your own schedule.',
     h1: 'Chefchaouen, the blue city, on a private tour',
-    lead: 'We leave from Tangier, and meet you at the port if you are coming by ferry from Marbella or Malaga. Your vehicle, your driver, your pace.',
+    lead: 'We leave from Tangier, or from your hotel anywhere on the Costa del Sol, ferry included. Your vehicle, your driver, your pace.',
     toursTitle: 'Choose your starting point',
     whyTitle: 'Why travel with us',
     why: [
@@ -45,6 +45,7 @@ export default {
     ],
     faq: [
       ['How long is the drive from Tangier to Chefchaouen?', 'About 2 h to 2 h 15 each way by road (roughly 115 km), depending on traffic and stops.'],
+      ["Where on the Costa del Sol do you pick up?", "At your hotel or accommodation, wherever it is on the Costa del Sol: Malaga, Torremolinos, Benalmádena, Fuengirola, Mijas, Marbella, Estepona and nearby. Give us your address in the request and we confirm the pick-up time and the price."],
       ["Can you visit Chefchaouen from Spain in one day?", "From Spain we offer an all-inclusive 2-day, 1-night package: transfer from your hotel, ferry, riad, meals and guided tour included. For a single day, ask us for a quote."],
       ['Is the tour private?', 'Yes. The vehicle and driver are for your group only.'],
       ['Do I need a passport?', 'Yes, a valid passport is required to enter Morocco. Check the entry requirements for your nationality before travelling.'],
@@ -82,11 +83,11 @@ export default {
     },
     marbella: {
       slug: 'chefchaouen-tour-from-marbella',
-      card: 'From Marbella', cardText: "An all-inclusive 2-day package: hotel transfer, ferry, riad and meals included.",
+      card: 'From Marbella', cardText: "An all-inclusive 2-day package: transfer from your hotel in Marbella or elsewhere on the Costa del Sol, ferry, riad and meals included.",
       title: 'Chefchaouen Tour from Marbella, 2 Days | Bleu City Tour',
       desc: "Chefchaouen from Marbella in 2 days, all-inclusive: private transfer from your hotel, Tarifa–Tangier ferry, riad, meals and guided tour included.",
       h1: 'Chefchaouen tour from Marbella',
-      lead: "Two days in the blue city, all-inclusive: pick-up at your hotel in Marbella, ferry from Tarifa, private driver, riad, meals and guided tour.",
+      lead: "Two days in the blue city, all-inclusive: pick-up at your hotel in Marbella or elsewhere on the Costa del Sol (Puerto Banús, San Pedro, Estepona…), ferry from Tarifa, private driver, riad, meals and guided tour.",
       facts: [["Duration", "2 days / 1 night"], ["Marbella–Tarifa", "approx. 1 h 15 by road, transfer included"], ["All-inclusive", "Ferry, riad, meals and guided tours"], ["Cancellation", "Free up to 72 h before"]],
       itinerary: [
         ["Day 1 · Pick-up in Marbella", "A private driver collects you from your hotel and takes you to Tarifa port, about 1 h 15 by road. We allow extra time for passport control."],
@@ -102,17 +103,18 @@ export default {
         ["Does the price change with group size?", "The price shown is per person for 2 travellers. It goes down from 3 people: tell us your group size and we will send the exact price."],
         ['What documents do I need?', 'A valid passport. Check Morocco\'s entry requirements for your nationality, and that you can re-enter Spain.'],
         ['What if the ferry is cancelled because of wind?', 'It happens a few days a year in the Strait. Tell us as soon as you know and we will find another date with you.'],
+        ["I am not staying in Marbella. Can you pick me up?", "Yes. We pick you up at your hotel anywhere on the Costa del Sol: Puerto Banús, San Pedro de Alcántara, Estepona, Mijas, Fuengirola and nearby. Give us your address in the request and we confirm the pick-up time and the price."],
         ['Can it be done in a single day?', 'The package is 2 days and 1 night, which is the way to enjoy it. If you only have one day, write to us and we will prepare a quote.'],
         ["Can I cancel?", "Yes. Cancellation is free up to 72 hours before departure."],
       ],
     },
     malaga: {
       slug: 'chefchaouen-tour-from-malaga',
-      card: 'From Malaga', cardText: "An all-inclusive 2-day package: hotel transfer, ferry, riad and meals included.",
+      card: 'From Malaga', cardText: "An all-inclusive 2-day package: transfer from your hotel in Malaga or elsewhere on the Costa del Sol, ferry, riad and meals included.",
       title: 'Chefchaouen Tour from Malaga in 2 Days | Bleu City Tour',
       desc: "Chefchaouen from Malaga in 2 days, all-inclusive: private transfer from your hotel, Tarifa–Tangier ferry, riad, meals and guided tour included.",
       h1: 'Chefchaouen tour from Malaga',
-      lead: "Two days in the blue city, all-inclusive: pick-up at your hotel in Malaga, ferry from Tarifa, private driver, riad, meals and guided tour.",
+      lead: "Two days in the blue city, all-inclusive: pick-up at your hotel in Malaga or elsewhere on the Costa del Sol (Torremolinos, Benalmádena, Fuengirola…), ferry from Tarifa, private driver, riad, meals and guided tour.",
       facts: [["Duration", "2 days / 1 night"], ["Malaga–Tarifa", "approx. 2 h by road, transfer included"], ["All-inclusive", "Ferry, riad, meals and guided tours"], ["Cancellation", "Free up to 72 h before"]],
       itinerary: [
         ["Day 1 · Pick-up in Malaga", "A private driver collects you from your hotel and takes you to Tarifa port, about 2 h by road. We allow extra time for passport control."],
@@ -128,6 +130,7 @@ export default {
         ["Does the price change with group size?", "The price shown is per person for 2 travellers. It goes down from 3 people: tell us your group size and we will send the exact price."],
         ['What documents do I need?', 'A valid passport. Check Morocco\'s entry requirements for your nationality, and that you can re-enter Spain.'],
         ['What if the ferry is cancelled because of wind?', 'It happens a few days a year in the Strait. Tell us as soon as you know and we will find another date with you.'],
+        ["I am not staying in Malaga. Can you pick me up?", "Yes. We pick you up at your hotel anywhere on the Costa del Sol: Torremolinos, Benalmádena, Fuengirola, Mijas and nearby. Give us your address in the request and we confirm the pick-up time and the price."],
         ['Can I add Tetouan?', 'Yes, a stop in Tetouan on the way is possible. Tell us in your request and we adjust the quote.'],
         ["Can I cancel?", "Yes. Cancellation is free up to 72 hours before departure."],
       ],
@@ -136,7 +139,7 @@ export default {
   book: {
     slug: 'book',
     title: 'Book a Chefchaouen Tour | Bleu City Tour',
-    desc: 'Request your private Chefchaouen tour from Tangier, Marbella or Malaga. No payment upfront: we confirm availability and price.',
+    desc: 'Request your private Chefchaouen tour from Tangier, Marbella, Malaga or anywhere on the Costa del Sol. No payment upfront: we confirm availability and price.',
     h1: 'Request your tour',
     lead: 'Tell us the date, group size and pick-up place. We reply with availability and a fixed price.',
   },

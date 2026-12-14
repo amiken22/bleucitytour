@@ -135,7 +135,7 @@ function home(l) {
   const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', '@id': abs('/#agency'), name: cfg.brand, ...(cfg.legalName ? { legalName: cfg.legalName } : {}), url: abs(href(l, 'home')), email: cfg.email, description: h.desc,
     logo: abs('/icon-192.png'), image: sized(P.hero.src, 1200, 630), inLanguage: l,
     priceRange: '€€', address: { '@type': 'PostalAddress', addressLocality: 'Tangier', addressCountry: 'MA' },
-    areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }],
+    areaServed: [{ '@type': 'City', name: 'Chefchaouen' }, { '@type': 'City', name: 'Tangier' }, { '@type': 'City', name: 'Tarifa' }, { '@type': 'City', name: 'Marbella' }, { '@type': 'City', name: 'Málaga' }, { '@type': 'AdministrativeArea', name: 'Costa del Sol' }],
     knowsLanguage: ['es', 'en', 'fr'],
     ...(cfg.whatsapp ? { telephone: '+' + cfg.whatsapp, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: '+' + cfg.whatsapp, email: cfg.email, availableLanguage: ['Spanish', 'English', 'French'] } } : {}),
     makesOffer: TOURS.map((k) => ({ '@type': 'Offer', url: abs(href(l, k)), itemOffered: { '@type': 'TouristTrip', name: c.tours[k].h1 },
