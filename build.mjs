@@ -13,7 +13,7 @@ const TOURS = ['tangier', 'costadelsol'];
 const OLD = { es: ['excursion-chefchaouen-desde-marbella', 'excursion-chefchaouen-desde-malaga'], en: ['chefchaouen-tour-from-marbella', 'chefchaouen-tour-from-malaga'], fr: ['excursion-chefchaouen-depuis-marbella', 'excursion-chefchaouen-depuis-malaga'] };
 const CITIES = cfg.cities, CITY0 = CITIES.find((x) => x.id === cfg.defaultCity) || CITIES[0];
 const cityName = (l, x) => (x.names && x.names[l]) || x.name;
-const PAGES = ['home', ...TOURS, 'inclusive', 'book', 'terms', 'privacy'];
+const PAGES = ['home', ...TOURS, 'inclusive', 'howto', 'book', 'terms', 'privacy'];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugOf = (l, k) => (k === 'home' ? '' : TOURS.includes(k) ? C[l].tours[k].slug : C[l][k].slug);
 const href = (l, k) => `/${l}/${slugOf(l, k) ? slugOf(l, k) + '/' : ''}`;
@@ -101,7 +101,7 @@ ${body}
     <div><p class="logo"><span class="mark" aria-hidden="true"></span>${esc(cfg.brand)}</p><p>${t.tagline}</p></div>
     <div><h2>${t.tours}</h2>${TOURS.map((k) => `<a href="${href(l, k)}">${c.tours[k].card}</a>`).join('')}</div>
     <div><h2>${t.book}</h2><a href="${href(l, 'book')}">${c.book.h1}</a><a href="mailto:${cfg.email}">${cfg.email}</a>${cfg.whatsapp ? `<a href="${wa()}" rel="noopener">${t.whatsapp}</a>` : ''}</div>
-    <div><h2>${t.info}</h2><a href="${href(l, 'inclusive')}">${c.inclusive.nav}</a><a href="${href(l, 'terms')}">${t.terms}</a><a href="${href(l, 'privacy')}">${t.privacy}</a></div>
+    <div><h2>${t.info}</h2><a href="${href(l, 'inclusive')}">${c.inclusive.nav}</a><a href="${href(l, 'howto')}">${c.howto.nav}</a><a href="${href(l, 'terms')}">${t.terms}</a><a href="${href(l, 'privacy')}">${t.privacy}</a></div>
   </div>
   <p class="wrap legal">© ${new Date().getFullYear()} ${esc(legal(l))}. ${t.rights} ${t.credits} : ${[...new Set([...Object.values(P), ...cfg.gallery].map((x) => x.by))].join(', ')}.</p>
 </footer>
@@ -115,6 +115,15 @@ ${bar}
 
 const faqBlock = (t, faq) => `<section class="wrap narrow sec"><h2>${t.faq}</h2><div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
 const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+// Prix par personne selon le groupe, calculé depuis le prix par véhicule (1 à 4 : voiture ; 5 à 8 : van).
+const perPerson = (l, k) => {
+  const p = cfg.prices[k], t = C[l].t;
+  if (!p || p.unit !== 'vehicle') return '';
+  const rows = [2, 4, 6, 8].map((n) => ({ n, total: n <= 4 ? p.amount : p.van, v: n <= 4 ? t.car : t.van })).filter((r) => r.total);
+  return `<div class="pp"><h3>${t.ppTitle}</h3><p class="hint">${t.ppNote}</p><ul>${rows.map((r) => `<li><span><b>${r.n} ${t.people}</b> · ${r.v} · ${r.total} € ${t.inTotal}</span><strong>${Math.round(r.total / r.n)} € <small>${t.perPerson}</small></strong></li>`).join('')}</ul></div>`;
+};
+// Bandeau « pour demain » : la demande est souvent locale et de dernière minute.
+const tomorrow = (l) => { const t = C[l].t; return cfg.whatsapp ? `<div class="wrap"><p class="tmr"><span><b>${t.tmrLead}</b> ${t.tmrText}</span><a class="btn wa-btn" href="${wa(t.tmrMsg)}" rel="noopener">${t.tmrBtn}</a></p></div>` : ''; };
 const cards = (l, list) => `<div class="cards">${list.map((k) => { const tr = C[l].tours[k]; return `<a class="card" href="${href(l, k)}"><div class="arch">${pic(P[k], tr.h1, '(max-width:700px) 90vw, 340px')}</div><h3>${tr.card}</h3><p>${tr.cardText}</p>${price(l, k)}<span class="more">${C[l].t.seeTour}</span></a>`; }).join('')}</div>`;
 
 function planner(l) {
@@ -175,13 +184,14 @@ function tour(l, k) {
     ...(p ? { offers: { '@type': 'Offer', price: p.amount, priceCurrency: 'EUR', url: abs(href(l, 'book')), availability: 'https://schema.org/InStock' } } : {}) };
   const body = `<section class="hero small"><div class="art">${pic(P[k], tr.h1, HERO_SIZES, true)}</div><div class="wrap copy"><p class="crumb"><a href="${href(l, 'home')}">${t.home}</a> / ${tr.card}</p><h1>${tr.h1}</h1><p class="lead">${tr.lead}</p></div></section>
 <div class="wrap lift"><dl class="facts">${tr.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
+${k === 'tangier' ? tomorrow(l) : ''}
 <section class="wrap split">
 <div>
 <h2>${t.itinerary}</h2><ol class="route">${tr.itinerary.map(([a, b]) => `<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>
 <div class="inc"><div><h2>${t.included}</h2><ul class="yes">${tr.included.map((x) => `<li>${x}</li>`).join('')}</ul></div><div><h2>${t.notIncluded}</h2><ul class="no">${tr.notIncluded.map((x) => `<li>${x}</li>`).join('')}</ul></div></div>
 <p class="seeinc"><a href="${href(l, 'inclusive')}">${t.seeInclusive}</a></p>
 </div>
-<aside class="box" id="book"><h2>${t.bookNow}</h2>${price(l, k)}${form(l, k)}</aside>
+<aside class="box" id="book"><h2>${t.bookNow}</h2>${price(l, k)}${perPerson(l, k)}${form(l, k)}</aside>
 </section>
 ${gallery(l)}
 ${faqBlock(t, tr.faq)}
@@ -217,6 +227,19 @@ ${b.services.map(service).join('\n')}
   return layout(l, 'inclusive', { title: b.title, desc: b.desc, body, schema: [faqLd(b.services.flatMap((x) => x.faq))] });
 }
 
+// Comparatif « comment aller de Tanger à Chefchaouen » : bus, grand taxi, excursion privée.
+function howto(l) {
+  const c = C[l], t = c.t, b = c.howto, f = (s) => esc(s).replaceAll('{tangier}', cfg.prices.tangier.amount);
+  const body = `<section class="wrap narrow page"><h1>${esc(b.h1)}</h1><p class="lead">${esc(b.lead)}</p>
+<div class="opts">${b.options.map(([name, ...v]) => `<section class="opt"><h2>${esc(name)}</h2><dl>${v.map((x, i) => `<div><dt>${esc(b.cols[i])}</dt><dd>${f(x)}</dd></div>`).join('')}</dl></section>`).join('')}</div>
+<h2>${esc(b.dayTitle)}</h2><p>${esc(b.dayText)}</p>
+<h2>${esc(b.pickTitle)}</h2><ul class="yes pick">${b.pick.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${perPerson(l, 'tangier')}
+<p class="acts"><a class="btn sun" href="${href(l, 'tangier')}">${esc(b.cta)}</a>${cfg.whatsapp ? `<a class="btn wa-btn" href="${wa(t.tmrMsg)}" rel="noopener">${t.tmrBtn}</a>` : ''}</p></section>
+${faqBlock(t, b.faq)}`;
+  return layout(l, 'howto', { title: b.title, desc: b.desc, body, schema: [faqLd(b.faq)] });
+}
+
 function terms(l) {
   const p = C[l].terms;
   const body = `<section class="wrap narrow page prose"><h1>${esc(p.h1)}</h1><p class="hint">${esc(p.updated)}</p>${p.body.map(([a, b]) => `<h2>${esc(a)}</h2><p>${fill(l, b)}</p>`).join('')}</section>`;
@@ -232,7 +255,7 @@ function privacy(l) {
 // ── écriture ────────────────────────────────────────────────
 fs.rmSync(OUT, { recursive: true, force: true });
 const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
-const render = { home, book, privacy, inclusive, terms };
+const render = { home, book, privacy, inclusive, terms, howto };
 for (const l of cfg.langs) for (const k of PAGES) write(href(l, k) + 'index.html', TOURS.includes(k) ? tour(l, k) : render[k](l));
 
 const d = cfg.defaultLang;

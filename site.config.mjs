@@ -18,7 +18,8 @@ export default {
   // Tanger : tarif de marruecosenprivado.com (160 € par véhicule, 1 à 4 personnes) ; formule tout compris à 37 € par personne dans les textes.
   // Espagne : prix tout compris par personne, base 2 personnes, issu du tableur « Coûts et prix des excursions » (coût + 30 % de commission).
   prices: {
-    tangier: { amount: 160, unit: 'vehicle' },
+    // van = prix du véhicule de 5 à 8 personnes, pour le tableau « prix par personne ».
+    tangier: { amount: 160, unit: 'vehicle', van: 240 },
     costadelsol: { amount: 870, unit: 'person' },
   },
 
