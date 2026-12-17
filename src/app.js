@@ -123,3 +123,68 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       .finally(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
   });
 });
+
+// ---------- Assistant du site ----------
+// Bulle en bas à gauche. Les réponses viennent du back-office commun, qui ne connaît que le texte publié sur ce site
+// (assistant-kb.txt). Masquée tant que le service n'est pas activé.
+(function () {
+  var API = 'https://marruecosenprivado.com/api/assistant/';
+  var WA = 'https://wa.me/212700138624';
+  var lang = (document.documentElement.lang || 'es').slice(0, 2);
+  var T = {
+    es: { open: '¿Le ayudamos?', title: 'Asistente · Bleu City Tour', hint: 'Asistente automático. El equipo confirma precios y disponibilidad.', ph: 'Escriba su pregunta…', send: 'Enviar',
+      hello: 'Hola 👋 Puedo informarle sobre la excursión a Chefchaouen, lo que incluye y los precios. ¿Qué necesita?', err: 'No he podido responder. Escríbanos por WhatsApp: ' },
+    fr: { open: 'Besoin d’aide ?', title: 'Assistant · Bleu City Tour', hint: 'Assistant automatique. L’équipe confirme prix et disponibilités.', ph: 'Écrivez votre question…', send: 'Envoyer',
+      hello: 'Bonjour 👋 Je peux vous renseigner sur l’excursion à Chefchaouen, ce qui est inclus et les tarifs. Que cherchez-vous ?', err: 'Je n’ai pas pu répondre. Écrivez-nous sur WhatsApp : ' },
+    en: { open: 'Need help?', title: 'Assistant · Bleu City Tour', hint: 'Automated assistant. The team confirms prices and availability.', ph: 'Type your question…', send: 'Send',
+      hello: 'Hello 👋 I can tell you about the Chefchaouen trip, what is included and the prices. What are you looking for?', err: 'I could not answer. Message us on WhatsApp: ' }
+  };
+  var t = T[lang] || T.es, KEY = 'bct-assistant', msgs = [], sid = '', busy = false;
+  try { var s = JSON.parse(sessionStorage.getItem(KEY) || '{}'); if (Array.isArray(s.msgs)) msgs = s.msgs.slice(-20); sid = s.sid || ''; } catch (e) {}
+  if (!sid) sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ sid: sid, msgs: msgs })); } catch (e) {} }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+
+  fetch(API).then(function (r) { return r.json(); }).then(function (d) { if (d && d.enabled) build(); }).catch(function () {});
+
+  function build() {
+    var root = el('div', 'as'), panel = el('div', 'as-panel'), head = el('div', 'as-head'), list = el('div', 'as-list');
+    var form = el('form', 'as-form'), input = el('input'), sendBtn = el('button', null, t.send), toggle = el('button', 'as-toggle');
+    panel.hidden = true; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', t.title);
+    var close = el('button', null, '×'); close.type = 'button'; close.setAttribute('aria-label', '×');
+    head.appendChild(el('strong', null, t.title)); head.appendChild(close);
+    input.placeholder = t.ph; input.maxLength = 800; input.setAttribute('aria-label', t.ph); sendBtn.type = 'submit'; toggle.type = 'button';
+    form.appendChild(input); form.appendChild(sendBtn);
+    panel.appendChild(head); panel.appendChild(list); panel.appendChild(el('p', 'as-hint', t.hint)); panel.appendChild(form);
+    root.appendChild(panel); root.appendChild(toggle); document.body.appendChild(root);
+
+    // Texte seul, avec les liens http(s) rendus cliquables : jamais de HTML venu de la réponse
+    function bubble(m) {
+      var b = el('div', 'as-b' + (m.role === 'user' ? ' me' : ''));
+      String(m.content).split(/(https?:\/\/[^\s)]+)/g).forEach(function (p) {
+        if (/^https?:\/\//.test(p)) { var a = el('a', null, p); a.href = p; a.rel = 'noopener'; if (p.indexOf('bleucitytour.com') < 0) a.target = '_blank'; b.appendChild(a); }
+        else if (p) b.appendChild(document.createTextNode(p));
+      });
+      return b;
+    }
+    function render() {
+      list.textContent = ''; list.appendChild(bubble({ role: 'assistant', content: t.hello }));
+      msgs.forEach(function (m) { list.appendChild(bubble(m)); });
+      if (busy) list.appendChild(el('div', 'as-b wait', '…'));
+      list.scrollTop = list.scrollHeight;
+    }
+    function setOpen(o) { panel.hidden = !o; toggle.textContent = o ? '×' : '💬 ' + t.open; toggle.setAttribute('aria-expanded', o); if (o) { render(); input.focus(); } }
+    toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+    close.addEventListener('click', function () { setOpen(false); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim(); if (!q || busy) return;
+      msgs.push({ role: 'user', content: q.slice(0, 800) }); input.value = ''; busy = true; save(); render();
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brand: 'bct', lang: lang, sid: sid, page: location.pathname, messages: msgs }) })
+        .then(function (r) { return r.json().then(function (d) { return r.ok && d.reply ? d.reply : t.err + WA; }); })
+        .catch(function () { return t.err + WA; })
+        .then(function (reply) { msgs.push({ role: 'assistant', content: reply }); busy = false; save(); render(); });
+    });
+    setOpen(false);
+  }
+})();

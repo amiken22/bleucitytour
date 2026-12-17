@@ -259,6 +259,13 @@ const render = { home, book, privacy, inclusive, terms, howto };
 for (const l of cfg.langs) for (const k of PAGES) write(href(l, k) + 'index.html', TOURS.includes(k) ? tour(l, k) : render[k](l));
 
 const d = cfg.defaultLang;
+// Base de connaissances de l'assistant du site : le texte des pages publiées (français), rien d'autre.
+// L'assistant ne connaît donc que ce qui est écrit sur le site, et suit ses mises à jour.
+const kbText = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] || '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&euro;/g, '€').replace(/&#39;|&rsquo;/g, '’').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
+write('assistant-kb.txt', ['home', ...TOURS, 'inclusive', 'howto', 'terms'].map((k) => `## Page ${abs(href('fr', k))}\n${kbText(TOURS.includes(k) ? tour('fr', k) : render[k]('fr'))}`).join('\n\n')
+  + `\n\n## Liens de réservation\n${cfg.langs.map((l) => `${l}: ${abs(href(l, 'book'))}`).join('\n')}\nWhatsApp: +${cfg.whatsapp} · Email: ${cfg.email}\n`);
+
 write('404.html', layout(d, 'home', { title: C[d].t.notFound + ' | ' + cfg.brand, desc: C[d].t.notFoundText, noindex: true,
   body: `<section class="wrap narrow page center"><h1>${C[d].t.notFound}</h1><p>${C[d].t.notFoundText}</p><p class="acts">${cfg.langs.map((x) => `<a class="btn" href="${href(x, 'home')}">${C[x].langName}</a>`).join('')}</p></section>` }));
 
