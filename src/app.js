@@ -108,7 +108,11 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     fetch(ext || '/api/booking', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { if (ext && String(j.success) !== 'true') throw new Error('not accepted'); })
-      .then(function () { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); })
+      .then(function () {
+        // Copie de la demande dans le back-office des réservations ; sans effet sur ce que voit le client
+        try { fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
+        status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset();
+      })
       .catch(function () {
         var lines = [from + ' → Chefchaouen', data.date + ', ' + data.people + ' pax', data.name + ', ' + data.email + (data.phone ? ', ' + data.phone : ''), data.pickup, data.message].filter(Boolean).join('\n');
         status.className = 'status fail'; status.textContent = form.dataset.fail + ' ';
