@@ -133,13 +133,13 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
   var lang = (document.documentElement.lang || 'es').slice(0, 2);
   var T = {
     es: { open: '¿Le ayudamos?', title: 'Asistente · Bleu City Tour', hint: 'Asistente automático. El equipo confirma precios y disponibilidad.', ph: 'Escriba su pregunta…', send: 'Enviar',
-      hello: 'Hola 👋 Puedo informarle sobre la excursión a Chefchaouen, lo que incluye y los precios. ¿Qué necesita?', err: 'No he podido responder. Escríbanos por WhatsApp: ' },
+      hello: 'Hola 👋 Puedo informarle sobre la excursión a Chefchaouen, lo que incluye y los precios. ¿Qué necesita?', err: 'No he podido responder. Escríbanos por WhatsApp: ', team: 'El equipo', wait: 'Un miembro del equipo le responde…' },
     fr: { open: 'Besoin d’aide ?', title: 'Assistant · Bleu City Tour', hint: 'Assistant automatique. L’équipe confirme prix et disponibilités.', ph: 'Écrivez votre question…', send: 'Envoyer',
-      hello: 'Bonjour 👋 Je peux vous renseigner sur l’excursion à Chefchaouen, ce qui est inclus et les tarifs. Que cherchez-vous ?', err: 'Je n’ai pas pu répondre. Écrivez-nous sur WhatsApp : ' },
+      hello: 'Bonjour 👋 Je peux vous renseigner sur l’excursion à Chefchaouen, ce qui est inclus et les tarifs. Que cherchez-vous ?', err: 'Je n’ai pas pu répondre. Écrivez-nous sur WhatsApp : ', team: 'L’équipe', wait: 'Un membre de l’équipe vous répond…' },
     en: { open: 'Need help?', title: 'Assistant · Bleu City Tour', hint: 'Automated assistant. The team confirms prices and availability.', ph: 'Type your question…', send: 'Send',
-      hello: 'Hello 👋 I can tell you about the Chefchaouen trip, what is included and the prices. What are you looking for?', err: 'I could not answer. Message us on WhatsApp: ' }
+      hello: 'Hello 👋 I can tell you about the Chefchaouen trip, what is included and the prices. What are you looking for?', err: 'I could not answer. Message us on WhatsApp: ', team: 'The team', wait: 'A team member is replying…' }
   };
-  var t = T[lang] || T.es, KEY = 'bct-assistant', msgs = [], sid = '', busy = false;
+  var t = T[lang] || T.es, KEY = 'bct-assistant', msgs = [], sid = '', busy = false, human = false, timer = null;
   try { var s = JSON.parse(sessionStorage.getItem(KEY) || '{}'); if (Array.isArray(s.msgs)) msgs = s.msgs.slice(-20); sid = s.sid || ''; } catch (e) {}
   if (!sid) sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ sid: sid, msgs: msgs })); } catch (e) {} }
@@ -160,7 +160,8 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
 
     // Texte seul, avec les liens http(s) rendus cliquables : jamais de HTML venu de la réponse
     function bubble(m) {
-      var b = el('div', 'as-b' + (m.role === 'user' ? ' me' : ''));
+      var b = el('div', 'as-b' + (m.role === 'user' ? ' me' : '') + (m.team ? ' team' : ''));
+      if (m.team) b.appendChild(el('strong', null, t.team));
       String(m.content).split(/(https?:\/\/[^\s)]+)/g).forEach(function (p) {
         if (/^https?:\/\//.test(p)) { var a = el('a', null, p); a.href = p; a.rel = 'noopener'; if (p.indexOf('bleucitytour.com') < 0) a.target = '_blank'; b.appendChild(a); }
         else if (p) b.appendChild(document.createTextNode(p));
@@ -171,19 +172,33 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       list.textContent = ''; list.appendChild(bubble({ role: 'assistant', content: t.hello }));
       msgs.forEach(function (m) { list.appendChild(bubble(m)); });
       if (busy) list.appendChild(el('div', 'as-b wait', '…'));
+      else if (human && msgs.length && msgs[msgs.length - 1].role === 'user') list.appendChild(el('div', 'as-note', t.wait));
       list.scrollTop = list.scrollHeight;
     }
-    function setOpen(o) { panel.hidden = !o; toggle.textContent = o ? '×' : '💬 ' + t.open; toggle.setAttribute('aria-expanded', o); if (o) { render(); input.focus(); } }
+    // Réponses de l'équipe (écrites depuis Telegram) : relevées toutes les 4 s tant que la bulle est ouverte
+    function poll() {
+      if (panel.hidden || !msgs.some(function (m) { return m.role === 'user'; })) return;
+      fetch(API + '?sid=' + sid, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var was = human; human = !!d.human;
+        if (d.messages && d.messages.length) { d.messages.forEach(function (c) { msgs.push({ role: 'assistant', content: String(c), team: true }); }); save(); render(); }
+        else if (was !== human) render();
+      }).catch(function () {});
+    }
+    function setOpen(o) {
+      panel.hidden = !o; toggle.textContent = o ? '×' : '💬 ' + t.open; toggle.setAttribute('aria-expanded', o);
+      clearInterval(timer); timer = null;
+      if (o) { render(); input.focus(); timer = setInterval(poll, 4000); }
+    }
     toggle.addEventListener('click', function () { setOpen(panel.hidden); });
     close.addEventListener('click', function () { setOpen(false); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var q = input.value.trim(); if (!q || busy) return;
       msgs.push({ role: 'user', content: q.slice(0, 800) }); input.value = ''; busy = true; save(); render();
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brand: 'bct', lang: lang, sid: sid, page: location.pathname, messages: msgs }) })
-        .then(function (r) { return r.json().then(function (d) { return r.ok && d.reply ? d.reply : t.err + WA; }); })
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ brand: 'bct', lang: lang, sid: sid, page: location.pathname, messages: msgs.map(function (m) { return { role: m.role, content: m.content }; }) }) })
+        .then(function (r) { return r.json().then(function (d) { if (r.ok && d.human) { human = true; return null; } return r.ok && d.reply ? d.reply : t.err + WA; }); })
         .catch(function () { return t.err + WA; })
-        .then(function (reply) { msgs.push({ role: 'assistant', content: reply }); busy = false; save(); render(); });
+        .then(function (reply) { if (reply) msgs.push({ role: 'assistant', content: reply }); busy = false; save(); render(); });
     });
     setOpen(false);
   }
