@@ -94,7 +94,8 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     status.className = 'status'; status.textContent = '';
 
     var ext = form.dataset.endpoint;
-    if (ext && data.website) { status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); btn.disabled = false; btn.textContent = label; return; }
+    if (ext && data.website) { try { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_channel: 'formulaire', form_locale: data.lang || '', currency: 'EUR', value: 1 }); } catch (e) {}
+        status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset(); btn.disabled = false; btn.textContent = label; return; }
     var payload = ext ? {
       access_key: form.dataset.key,
       subject: '[Demande] ' + from + ' → Chefchaouen, ' + data.date + ', ' + data.people + ' pers., ' + data.name,
@@ -111,6 +112,7 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       .then(function () {
         // Copie de la demande dans le back-office des réservations ; sans effet sur ce que voit le client
         try { fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) {}
+        try { if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { lead_channel: 'formulaire', form_locale: data.lang || '', currency: 'EUR', value: 1 }); } catch (e) {}
         status.className = 'status ok'; status.textContent = form.dataset.ok; form.reset();
       })
       .catch(function () {

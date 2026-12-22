@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 const ver = (f) => crypto.createHash('sha1').update(fs.readFileSync(path.join('src', f))).digest('hex').slice(0, 8);
+
+// Google Analytics 4 (propriété « Bleu City Tour »). Clics WhatsApp, téléphone et e-mail remontés comme événements.
+const GA_ID = 'G-9DR70JWYD2';
+const GA_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';var m=/wa\\.me|api\\.whatsapp\\.com/.test(h)?'whatsapp':h.indexOf('tel:')===0?'telephone':h.indexOf('mailto:')===0?'email':'';if(m)gtag('event',m==='whatsapp'?'whatsapp_click':'contact_click',{method:m,page_path:location.pathname})},true);</script>`;
 import cfg from './site.config.mjs';
 
 const C = {};
@@ -79,6 +84,7 @@ ${hero ? `<link rel="preload" as="image" fetchpriority="high" href="${sized(hero
 <script>document.documentElement.className='js'</script>
 <style>${CSS}</style>
 ${[...schema.map(ld), ...crumbs].join('\n')}
+${noindex ? '' : GA_TAG}
 </head>
 <body class="${hero ? 'has-hero' : ''}${bar ? ' has-bar' : ''}">
 <a class="skip" href="#main">${t.skip}</a>
