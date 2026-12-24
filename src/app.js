@@ -141,7 +141,7 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
     en: { open: 'Need help?', title: 'Assistant · Bleu City Tour', hint: 'Automated assistant. The team confirms prices and availability.', ph: 'Type your question…', send: 'Send',
       hello: 'Hello 👋 I can tell you about the Chefchaouen trip, what is included and the prices. What are you looking for?', err: 'I could not answer. Message us on WhatsApp: ', team: 'The team', wait: 'A team member is replying…' }
   };
-  var t = T[lang] || T.es, KEY = 'bct-assistant', msgs = [], sid = '', busy = false, human = false, timer = null;
+  var t = T[lang] || T.es, KEY = 'bct-assistant', msgs = [], sid = '', busy = false, human = false, watchUntil = 0;
   try { var s = JSON.parse(sessionStorage.getItem(KEY) || '{}'); if (Array.isArray(s.msgs)) msgs = s.msgs.slice(-20); sid = s.sid || ''; } catch (e) {}
   if (!sid) sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify({ sid: sid, msgs: msgs })); } catch (e) {} }
@@ -177,19 +177,19 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
       else if (human && msgs.length && msgs[msgs.length - 1].role === 'user') list.appendChild(el('div', 'as-note', t.wait));
       list.scrollTop = list.scrollHeight;
     }
-    // Réponses de l'équipe (écrites depuis Telegram) : relevées toutes les 4 s tant que la bulle est ouverte
+    // Réponses de l'équipe (écrites depuis Telegram) : relevées toutes les 4 s, bulle ouverte sur une conversation
+    // ou visiteur annoncé à l'équipe (20 minutes, même bulle fermée). Un message de l'équipe ouvre la bulle.
     function poll() {
-      if (panel.hidden || !msgs.some(function (m) { return m.role === 'user'; })) return;
+      if (document.hidden || !((!panel.hidden && msgs.length) || Date.now() < watchUntil)) return;
       fetch(API + '?sid=' + sid, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
         var was = human; human = !!d.human;
-        if (d.messages && d.messages.length) { d.messages.forEach(function (c) { msgs.push({ role: 'assistant', content: String(c), team: true }); }); save(); render(); }
+        if (d.messages && d.messages.length) { d.messages.forEach(function (c) { msgs.push({ role: 'assistant', content: String(c), team: true }); }); save(); if (panel.hidden) setOpen(true); else render(); }
         else if (was !== human) render();
       }).catch(function () {});
     }
     function setOpen(o) {
       panel.hidden = !o; toggle.textContent = o ? '×' : '💬 ' + t.open; toggle.setAttribute('aria-expanded', o);
-      clearInterval(timer); timer = null;
-      if (o) { render(); input.focus(); timer = setInterval(poll, 4000); }
+      if (o) { render(); input.focus(); }
     }
     toggle.addEventListener('click', function () { setOpen(panel.hidden); });
     close.addEventListener('click', function () { setOpen(false); });
@@ -203,5 +203,14 @@ document.querySelectorAll('form[data-booking]').forEach(function (form) {
         .then(function (reply) { if (reply) msgs.push({ role: 'assistant', content: reply }); busy = false; save(); render(); });
     });
     setOpen(false);
+    setInterval(poll, 4000);
+    // Annonce du visiteur à l'équipe (alerte Telegram), 4 s après l'arrivée et seulement si la page est regardée
+    setTimeout(function () {
+      if (document.hidden || navigator.webdriver) return;
+      var ref = '';
+      try { if (document.referrer) { var h = new URL(document.referrer).hostname; if (h !== location.hostname) ref = h; } } catch (e) {}
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hello: true, brand: 'bct', lang: lang, sid: sid, page: location.pathname, ref: ref, mobile: window.innerWidth < 768 }) })
+        .then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) watchUntil = Date.now() + 20 * 60 * 1000; }).catch(function () {});
+    }, 4000);
   }
 })();
